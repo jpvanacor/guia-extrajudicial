@@ -1002,6 +1002,113 @@ span.tk-reu:hover{border-color:var(--t-promotora-bg);color:var(--t-promotora)}
 .ix-vlinha-obs{flex:1;min-width:0}
 .ix-vlinha-ac{display:flex;gap:6px;flex:none}
 @media (max-width:720px){.ix-vlinha{flex-wrap:wrap}.ix-vlinha-obs{flex-basis:100%;order:3}}
+
+/* v59: calendário */
+.cont.alerta,.aba.ativa .cont.alerta{background:var(--t-regra-bg);color:var(--t-regra)}
+.cal-top{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:6px 0 12px}
+.cal-nav{display:flex;align-items:center;gap:6px}
+.cal-titulo{font-size:18px;margin:0 6px;min-width:10.5em}
+.cal-seta{appearance:none;border:1px solid var(--line-forte);background:var(--card);color:var(--ink);width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:17px;line-height:1;display:inline-grid;place-items:center;font-family:inherit;padding:0 0 2px}
+.cal-seta:hover{border-color:var(--accent);color:var(--accent)}
+.cal-ferr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1 1 340px;justify-content:flex-end}
+.cal-ferr .c-busca-wrap{flex:0 1 250px}
+.cal-ferr .c-busca{padding-top:7px;padding-bottom:7px;font-size:13.5px}
+.cal-chave{appearance:none;font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--line-forte);background:var(--card);color:var(--muted);border-radius:10px;padding:7px 11px;cursor:pointer;display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
+.cal-chave::before{content:'';width:13px;height:13px;border-radius:4px;border:1.5px solid var(--line-forte);flex:none;box-sizing:border-box;display:inline-grid;place-items:center;font-size:10px;line-height:1;font-weight:700;color:#fff}
+.cal-chave.on{color:var(--ink)}
+.cal-chave.on::before{content:'\2713';background:var(--accent);border-color:var(--accent)}
+.cal-chave:hover{border-color:var(--accent)}
+.cal-atr-chip{appearance:none;border:0;font:inherit;font-size:12.5px;font-weight:700;color:var(--t-regra);background:var(--t-regra-bg);border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.cal-atr-chip:hover{box-shadow:inset 0 0 0 1px var(--t-regra)}
+.cal-corpo{display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:16px;align-items:start}
+.cal-grade{background:var(--card);border:1px solid var(--line);border-radius:var(--raio);overflow:hidden}
+.cal-dows,.cal-semana{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,.5fr) minmax(0,.5fr)}
+.cal-dow{font-family:"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:7px 8px 6px}
+.cal-semana{border-top:1px solid var(--line)}
+.cal-dia{min-height:96px;padding:5px 6px 6px;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:1px;transition:background .1s;outline:none}
+.cal-dia + .cal-dia{border-left:1px solid var(--line)}
+.cal-dia.fds{background:var(--paper)}
+.cal-dia:hover{background:var(--chip)}
+.cal-dia.fora > *{opacity:.45}
+.cal-dia.fora.sel > *{opacity:1}
+.cal-dia.sel{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.cal-dia:focus-visible{box-shadow:inset 0 0 0 2px var(--accent),0 0 0 3px var(--accent-soft)}
+.cal-dia.alvo{box-shadow:inset 0 0 0 2px var(--t-ferramenta);background:var(--t-ferramenta-bg)}
+.cal-n{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;width:22px;height:22px;display:inline-grid;place-items:center;border-radius:50%;flex:none;margin-bottom:1px}
+.cal-dia.hoje .cal-n{background:var(--accent);color:#fff}
+.cal-it{font-size:11.5px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);padding-left:11px;position:relative;flex:none}
+.cal-dia.folga .cal-it{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.cal-it::before{content:'';position:absolute;left:1px;top:5px;width:6px;height:6px;border-radius:50%;border:1.5px solid var(--muted);box-sizing:border-box}
+.cal-it[draggable=true]{cursor:grab}
+.cal-it.arrastando{opacity:.4}
+.cal-it.feito{color:var(--muted);text-decoration:line-through}
+.cal-it.feito::before{background:var(--muted)}
+.cal-it.tarde{color:var(--t-regra)}
+.cal-it.tarde::before{border-color:var(--t-regra)}
+.cal-it.rep{color:var(--muted)}
+.cal-it.rep::before{border-style:dotted}
+.cal-hr{font-variant-numeric:tabular-nums;font-weight:700;margin-right:4px}
+.cal-mais,.cal-pz,.cal-atr{font-size:11px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.cal-mais{color:var(--muted);padding-left:11px}
+.cal-atr{color:var(--t-regra);font-weight:700}
+.cal-pz{color:var(--muted);margin-top:auto;padding-top:2px;font-size:10.5px;font-variant-numeric:tabular-nums}
+.cal-pz.limite{color:var(--t-atencao);font-weight:600}
+.cal-pontos{display:none}
+.cal-lado{background:var(--card);border:1px solid var(--line);border-radius:var(--raio);padding:14px 14px 12px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;min-width:0}
+.cal-lado-cab{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cal-lado-cab h3{font-size:16px;margin:0}
+.cal-rel{font-size:12.5px}
+.cal-tag-hoje{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:1px 8px}
+.cal-lado .tq{margin:0 0 4px}
+.cal-lado .tk-painel{border-radius:11px}
+.cal-lado .tk-row{padding:9px 6px 9px 10px;gap:10px}
+.cal-lado .tk-acoes{display:none}
+.cal-lado .tk-row > .tk-mais{display:inline-grid;opacity:1}
+.cal-sub{font-family:"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin:14px 0 6px;width:100%}
+.cal-sub .sn{color:var(--ink);font-weight:600}
+.cal-sub .srule{flex:1;height:1px;background:var(--line)}
+.cal-sub.late,.cal-sub.late .sn{color:var(--t-regra)}
+.cal-sub-bt{appearance:none;border:0;background:transparent;cursor:pointer;padding:0;text-align:left}
+.cal-sub-bt:hover{color:var(--ink)}
+.cal-vazio{color:var(--muted);font-size:13px;line-height:1.5;padding:6px 2px 2px}
+.cal-vazio p{margin:0 0 6px}
+.cal-venc{padding-top:10px}
+.cal-pz-l{cursor:pointer}
+.cal-pz-ic{flex:none;width:19px;text-align:center;color:var(--muted);font-size:13px;line-height:19px;margin-top:1px}
+.cal-pz-ic.limite{color:var(--t-atencao)}
+.cal-pz-num{font-size:12.5px;font-weight:600}
+.cal-pz-ok{margin-left:8px;font-size:11.5px;color:var(--t-pratica);font-weight:600}
+.cal-pz-tit{font-size:12px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-semdata{margin-top:10px}
+.cal > .tq{margin-top:8px}
+.cal > .cal-vazio{padding:0 2px 8px}
+.tk-hora{font-variant-numeric:tabular-nums;font-weight:700;margin-right:7px}
+.tk-row.rep{opacity:.72}
+.tk-row.arrastando{opacity:.4}
+.ck.fantasma{border-style:dotted;cursor:default;pointer-events:none}
+.hoje-pz{padding-top:6px}
+.pop-lembrar{width:min(300px,calc(100vw - 16px))}
+.pop-texto{width:100%;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line-forte);border-radius:8px;background:var(--card);color:var(--ink);margin-bottom:4px}
+.pop-texto:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+@media (max-width:860px){
+  .cal-corpo{grid-template-columns:minmax(0,1fr)}
+  .cal-lado{position:static;max-height:none}
+  .cal-ferr{justify-content:flex-start}
+  .cal-ferr .c-busca-wrap{flex:1 1 180px}
+}
+@media (max-width:720px){
+  .cal-titulo{min-width:0;font-size:16px}
+  .cal-dows,.cal-semana{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .cal-dow{padding:6px 0;text-align:center;letter-spacing:.04em}
+  .cal-dia{min-height:52px;align-items:center;padding:5px 2px 6px}
+  .cal-it,.cal-dia.folga .cal-it,.cal-mais,.cal-pz,.cal-atr{display:none}
+  .cal-pontos{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;min-height:6px;max-width:34px}
+  .cal-ponto{width:6px;height:6px;border-radius:50%;background:var(--ink);box-sizing:border-box}
+  .cal-ponto.feito{background:var(--line-forte)}
+  .cal-ponto.rep{background:transparent;border:1.5px dotted var(--muted)}
+  .cal-ponto.tarde{background:var(--t-regra)}
+  .cal-ponto.pz{background:transparent;border:1.5px solid var(--t-atencao)}
+}
 </style>
 </head>
 <body>
@@ -1122,8 +1229,6 @@ let ultimaBaseHandle = null;
 const filtrosProc = { busca: '', classe: '', feito: '', prazo: '', assunto: '', tema: '', arquivados: false, semIndice: false, tipo: '', indice: '', padrao: false };
 let ordemProc = { campo: 'prazoEfetivo', asc: true };
 let gavetaId = null;
-const ST = { subaba: 'tarefas', filtroTarefa: 'pendentes', busca: '', agrupar: 'prazo' };
-const recemConcluidas = new Set();
 const IX = { view: 'busca', q: '', fichaId: null, tema: null, filtro: { pessoas: '', entidades: '', expedientes: '' }, ordem: {} };
 const pilhaIx = [];
 
@@ -1909,7 +2014,7 @@ async function entrarComGoogle() {
       meta = lista[0];
     }
     await abrirBaseDrive(meta);
-    recado('Base aberta do seu Google Drive.');
+    recadoAbertura('Base aberta do seu Google Drive.');
   } catch (e) {
     alert(msgErroDrive(e, 'abrir a base'));
   }
@@ -1928,7 +2033,7 @@ function escolherBaseDrive(lista) {
   for (const m of lista) {
     corpo.push(el('button', { class: 'sel-item', onclick: async () => {
       $('#dlg').close();
-      try { await abrirBaseDrive(m); recado('Base aberta do seu Google Drive.'); } catch (e) { alert(msgErroDrive(e, 'abrir a base')); }
+      try { await abrirBaseDrive(m); recadoAbertura('Base aberta do seu Google Drive.'); } catch (e) { alert(msgErroDrive(e, 'abrir a base')); }
     } }, el('strong', {}, m.name || NOME_ARQUIVO_DRIVE), ' ', el('span', { class: 'muted' }, 'salva ' + quandoFoi(Date.parse(m.modifiedTime)) + ' · ' + Math.max(1, Math.round((Number(m.size) || 0) / 1024)) + ' KB')));
   }
   corpo.push(el('p', { class: 'muted', style: 'font-size:12.5px;margin:8px 0 0' }, 'Depois, apague no Drive a que não for usar, para não confundir.'));
@@ -1953,7 +2058,7 @@ async function enviarParaDrive() {
       if (escolha === 'abrir') {
         if (!podeTrocarBase()) return;
         await abrirBaseDrive(m);
-        recado('Base aberta do seu Google Drive.');
+        recadoAbertura('Base aberta do seu Google Drive.');
       } else if (escolha === 'juntar') {
         await juntarComDrive(m);
       }
@@ -2118,9 +2223,47 @@ function menuAcoes(itensMenu, rotulo, titulo) {
   wrap.append(btn, pop);
   return wrap;
 }
+/* v59: o bloco colado na aba errada não dá erro nem entra no lugar errado: o app reconhece de que bloco se trata
+   (procedimentos do Controle, envolvidos do Índice ou reunião), passa para a aba dele e abre a conferência certa */
+const BLOCOS = {
+  procedimentos: { aba: 'controle', nome: 'de procedimentos do Controle' },
+  indice: { aba: 'indice', nome: 'de envolvidos do Índice' },
+  reuniao: { aba: 'calendario', nome: 'da reunião' }
+};
+function tipoDoBloco(txt) {
+  let s = String(txt || '').trim();
+  const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/);
+  if (fence) s = fence[1].trim();
+  const ini = s.indexOf('{'), fim = s.lastIndexOf('}');
+  if (ini === -1 || fim <= ini) return '';
+  let d;
+  try { d = JSON.parse(s.slice(ini, fim + 1)); } catch (e) { return ''; }
+  if (!d || typeof d !== 'object' || Array.isArray(d)) return '';
+  if (d.reuniao && typeof d.reuniao === 'object') return 'reuniao';
+  if (Array.isArray(d.procedimentos)) return 'procedimentos';
+  if (['pessoas', 'entidades', 'vinculos'].some((k) => Array.isArray(d[k]))) return 'indice';
+  return '';
+}
+/* true quando o bloco era de outro tipo e já foi levado para a conferência dele. Erro de leitura sobe para quem chamou */
+function desviarBloco(txt, esperado) {
+  const tipo = tipoDoBloco(txt);
+  if (!tipo || tipo === esperado) return false;
+  let abrir;
+  if (tipo === 'reuniao') { const r = lerBlocoReuniao(txt); abrir = () => confirmarReuniao(r); }
+  else if (tipo === 'indice') { const plano = planejarImportacao(txt); abrir = () => confirmarImportacao(plano); }
+  else { const d = parseProc(txt); abrir = () => confirmarMesclagem(d.lista, false); }
+  fecharGaveta();
+  S.aba = BLOCOS[tipo].aba;
+  setTimeout(() => {
+    abrir();
+    const corpo = document.querySelector('#dlg .d-body');
+    if (corpo) corpo.prepend(el('div', { class: 'aviso' }, 'Este é o bloco ' + BLOCOS[tipo].nome + ', não o ' + BLOCOS[esperado].nome + '. Abri a conferência dele.'));
+  }, 80);
+  return true;
+}
 function destinoColar() {
   if (S.aba === 'indice') return ['Cola o bloco de envolvidos (skill indexar-envolvidos)', importarBlocoClaude];
-  if (S.aba === 'tarefas') return ['Cola o bloco da reunião (skill reuniao-tarefas-mp): tarefas, lembretes e orientações', colarReuniao];
+  if (S.aba === 'calendario') return ['Cola o bloco da reunião (skill reuniao-tarefas-mp): tarefas, lembretes e orientações', colarReuniao];
   return ['Cola o bloco de procedimentos (skill atualizar-controle-mp)', colarProcedimentos];
 }
 function montarAcoesBase() {
@@ -2149,9 +2292,9 @@ function montarAcoesBase() {
   ])));
 }
 const ICONES_ABA = {
-  hoje: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>',
+  hoje: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>',
   controle: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>',
-  tarefas: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>',
+  calendario: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>',
   indice: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
 };
 function montarAbas() {
@@ -2161,7 +2304,7 @@ function montarAbas() {
   const defs = [
     ['controle', 'Controle'],
     ['hoje', 'Hoje'],
-    ['tarefas', 'Tarefas'],
+    ['calendario', 'Calendário'],
     ['indice', 'Índice de envolvidos']
   ];
   for (const par of defs) {
@@ -2169,7 +2312,7 @@ function montarAbas() {
       class: 'aba' + (S.aba === par[0] ? ' ativa' : '') + (db ? '' : ' desligada'),
       onclick: () => {
         if (!db) return;
-        if (S.aba !== par[0]) { for (let i = pilhaIx.length - 1; i >= 0; i--) if ('controle' in pilhaIx[i]) pilhaIx.splice(i, 1); recemConcluidas.clear(); }
+        if (S.aba !== par[0]) { for (let i = pilhaIx.length - 1; i >= 0; i--) if ('controle' in pilhaIx[i]) pilhaIx.splice(i, 1); }
         S.aba = par[0]; fecharGaveta(); render();
       }
     });
@@ -2178,6 +2321,10 @@ function montarAbas() {
     b.append(ic, par[1]);
     const nAba = db && par[0] === 'hoje' ? itensAFazer().length : 0;
     if (nAba) b.append(el('span', { class: 'cont', title: nAba + ' na lista A fazer' }, String(nAba)));
+    if (db && par[0] === 'calendario') {
+      const cc = contagemCal();
+      if (cc.total) b.append(el('span', { class: 'cont' + (cc.atrasados ? ' alerta' : ''), title: cc.hoje + ' para hoje' + (cc.atrasados ? ' e ' + cc.atrasados + (cc.atrasados === 1 ? ' atrasado' : ' atrasados') : '') }, String(cc.total)));
+    }
     wrap.append(b);
   }
   nav.append(wrap);
@@ -2190,14 +2337,16 @@ function resetarNavegacao() {
   IX.view = 'busca'; IX.q = ''; IX.fichaId = null; IX.tema = null;
   IX.filtro.pessoas = ''; IX.filtro.entidades = ''; IX.filtro.expedientes = '';
   pilhaIx.length = 0;
+  CAL.dia = ''; CAL.busca = '';
   fecharGaveta(false);
   render();
 }
 
 /* ---------- render ---------- */
-const ABAS = ['controle', 'hoje', 'tarefas', 'indice'];
+const ABAS = ['controle', 'hoje', 'calendario', 'indice'];
 function render() {
   fecharPopover();
+  if (S.aba === 'tarefas') S.aba = 'calendario';
   if (ABAS.indexOf(S.aba) === -1) S.aba = 'controle';
   montarAbas();
   montarAcoesBase();
@@ -2206,15 +2355,16 @@ function render() {
   const main = $('#main');
   main.innerHTML = '';
   if (!db) { main.append(telaInicial()); return; }
+  avisoDoDia();
   if (S.aba === 'controle') { main.append(telaControle()); return; }
   if (S.aba === 'hoje') { main.append(telaHoje()); return; }
-  if (S.aba === 'tarefas') { main.append(telaTarefas()); return; }
+  if (S.aba === 'calendario') { main.append(telaCalendario()); return; }
   if (S.aba === 'indice') { main.append(telaIndice()); return; }
 }
 function telaInicial() {
   const c = el('div', { class: 'inicio' });
   c.append(el('h2', { class: 'serif' }, 'Abra a base para começar'));
-  c.append(el('p', {}, 'Controle, Hoje, Tarefas e Índice de envolvidos ficam em um único arquivo .json, que você controla.'));
+  c.append(el('p', {}, 'Controle, Hoje, Calendário e Índice de envolvidos ficam em um único arquivo .json, que você controla.'));
   c.append(el('p', { class: 'muted', style: 'font-size:13.5px' }, googleSuportado()
     ? 'Pelo site, a base fica no seu Google Drive: entre com Google em qualquer computador. O app confere sozinho quando o outro computador salva.'
     : 'Para usar em mais de um computador, guarde o arquivo numa pasta sincronizada (OneDrive, Google Drive ou Dropbox) e abra por ela nos dois. O app confere sozinho quando o outro computador salva.'));
@@ -2414,6 +2564,15 @@ function telaHoje() {
     b.addEventListener('click', (e) => { e.stopPropagation(); fn(); });
     return b;
   };
+  /* v59: o que o calendário tem para hoje, e o que ficou para trás */
+  const doCal = atrasadosCal().concat(deHojeCal());
+  const pzHoje = CAL.prazos ? (prazosDoControle(hojeStr(), hojeStr()).get(hojeStr()) || []) : [];
+  if (doCal.length || pzHoje.length) {
+    c.append(secao('Do calendário', doCal.length));
+    if (doCal.length) c.append(painelTk(doCal.map((i) => linhaItem(i, { noDia: true }))));
+    if (pzHoje.length) c.append(el('div', { class: 'hoje-vazio hoje-pz' }, el('button', { type: 'button', class: 'c-link', onclick: () => irParaDia(hojeStr()) },
+      pzHoje.length === 1 ? '1 prazo do Controle para hoje' : pzHoje.length + ' prazos do Controle para hoje'), '. Estão no Calendário.'));
+  }
   const aFazer = itensAFazer();
   c.append(secao('A fazer', aFazer.length));
   if (!aFazer.length) c.append(el('div', { class: 'hoje-vazio' }, 'Nada na lista. Ponha os casos pelo ◎ no Controle ou em "+ Adicionar à lista". Cada um fica aqui até você marcar o ✓, indexar o caso ou tirar pelo ×.'));
@@ -2986,7 +3145,7 @@ function limiteIC(ic, prazo) {
   const ani = new Date(d.getFullYear() + 1, d.getMonth(), d.getDate());
   return { data: ani > pz ? ani : pz, peloPrazo: pz >= ani };
 }
-function limitesCorreg(p) {
+function limitesCorregTodos(p) {
   if (foraDaContagem(p)) return [];
   const k = classeCorreg(p);
   if (!k) return [];
@@ -3002,8 +3161,9 @@ function limitesCorreg(p) {
     const falta = PADROES_CORREG[k] - diasDesde(ic.data);
     out.push({ tipo: 'idade', falta: falta, data: somarDias(hojeData(), falta) });
   }
-  return out.filter((x) => x.falta >= 0 && x.falta <= JANELA_CORREG);
+  return out;
 }
+function limitesCorreg(p) { return limitesCorregTodos(p).filter((x) => x.falta >= 0 && x.falta <= JANELA_CORREG); }
 function proximoLimite(p) {
   const ls = limitesCorreg(p);
   return ls.length ? ls.reduce((a, b) => (b.falta < a.falta ? b : a)) : null;
@@ -3976,7 +4136,8 @@ function abrirProc(id, foco) {
     el('button', { class: 'btn sm ' + (feito ? 'ghost marcado' : 'ghost'), title: feito ? tituloFeito(p) : 'Marcar como feito: fica até você desmarcar ou o SIM registrar movimento novo',
       onclick: () => { aplicarGaveta(); alternarFeito(p); render(); abrirProc(p.id); } },
       feito ? '✓ Feito' : '✓ Marcar feito'),
-    el('button', { class: 'btn ghost sm', onclick: () => criarTarefaDoProc(p.id) }, '+ Tarefa')
+    el('button', { class: 'btn ghost sm', title: 'Anotar no Calendário um lembrete deste procedimento: amanhã, em 7, 15 ou 30 dias, ou em outra data',
+      onclick: (e) => { e.stopPropagation(); menuLembrar(e.currentTarget, p); } }, '+ Lembrete')
   );
 
   /* meu controle */
@@ -4043,8 +4204,8 @@ function abrirProc(id, foco) {
       const fTv = faixaTarefa(tv);
       const lin = el('div', { class: 'g-vinc' });
       const ck = el('button', { class: 'ck' + (tv.concluida ? ' on' : ''), title: tv.concluida ? 'Reabrir' : 'Concluir' });
-      ck.addEventListener('click', () => { tv.concluida = !tv.concluida; tv.concluidaEm = tv.concluida ? new Date().toISOString() : ''; touch(); abrirProc(p.id); });
-      const txt = el('span', { class: 'g-vinc-tx' + (tv.concluida ? ' feito' : ''), role: 'button', tabindex: '0', onclick: () => formTarefa(tv) }, tv.texto);
+      ck.addEventListener('click', () => { marcarTarefa(tv); abrirProc(p.id); });
+      const txt = el('span', { class: 'g-vinc-tx' + (tv.concluida ? ' feito' : ''), role: 'button', tabindex: '0', onclick: () => formTarefa(tv) }, tv.hora ? tv.hora + ' · ' : '', tv.texto, tv.recorrencia ? ' ↻' : '');
       lin.append(ck, txt);
       if (tv.dataLimite && !tv.concluida) {
         const d = diasAte(tv.dataLimite);
@@ -4147,11 +4308,6 @@ function abrirProc(id, foco) {
   gav.setAttribute('aria-hidden', 'false');
   $('#fundo').classList.add('aberta');
 }
-function criarTarefaDoProc(procId) {
-  fecharGaveta();
-  const t2 = normTarefa({ texto: '', procedimentoIds: [procId] });
-  formTarefa(t2, true);
-}
 function fecharGaveta(aplicar) {
   const mudou = aplicar === false ? false : aplicarGaveta();
   const idFechado = gavetaId;
@@ -4185,7 +4341,7 @@ function excluirProc() {
   const nV = tarefasDoProc(p.id).length + lembretesDoProc(p.id).length;
   const nA = anexosDe(p.id).length;
   let msg = 'Excluir definitivamente ' + (p.numero || 'este procedimento') + '?';
-  if (nV) msg += '\n\n' + nV + ' tarefa(s)/lembrete(s) perdem o vínculo com ele (continuam na aba Tarefas).';
+  if (nV) msg += '\n\n' + nV + ' tarefa(s)/lembrete(s) perdem o vínculo com ele (continuam no Calendário).';
   if (nA) msg += '\n' + nA + ' procedimento(s) anexado(s) a ele ficam desanexados.';
   msg += '\n\nSe a ideia é só tirar da lista, use Arquivar: as anotações ficam guardadas.';
   if (!confirm(msg)) return;
@@ -4452,7 +4608,7 @@ function colarProcedimentos() {
     labelArq
   ], () => {
     let d;
-    try { d = parseProc(ta.value); }
+    try { if (desviarBloco(ta.value, 'procedimentos')) return true; d = parseProc(ta.value); }
     catch (e) { alert('Não deu para ler o bloco: ' + e.message); return false; }
     const arq = chkArq.checked;
     setTimeout(() => confirmarMesclagem(d.lista, arq), 80);
@@ -4572,9 +4728,9 @@ function ligarGaveta() {
       const alvo = document.querySelector('#main input[type=search]');
       if (alvo) { e.preventDefault(); alvo.focus(); }
     }
-    if ((e.key === 'n' || e.key === 'N') && !e.ctrlKey && !e.metaKey && !e.altKey && S.aba === 'tarefas' && !dialogoAberto && !gavetaId && !popAtual && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) {
-      const q = document.getElementById('tq-inp');
-      if (q) { e.preventDefault(); q.focus(); }
+    if (S.aba === 'calendario' && db && !e.ctrlKey && !e.metaKey && !e.altKey && !dialogoAberto && !gavetaId && !popAtual && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) {
+      if (e.key === 'n' || e.key === 'N') { const q = document.getElementById('tq-inp'); if (q) { e.preventDefault(); q.focus(); } }
+      else if (e.key === 't' || e.key === 'T') { e.preventDefault(); irParaDia(hojeStr(), true); }
     }
   });
 }
@@ -5956,7 +6112,7 @@ function importarBlocoClaude() {
     campo('Bloco de registros', ta, 'No projeto do caso, peça: "gera o bloco do índice". Nada é criado antes da tela de conferência.')
   ], () => {
     let plano;
-    try { plano = planejarImportacao(ta.value); }
+    try { if (desviarBloco(ta.value, 'indice')) return true; plano = planejarImportacao(ta.value); }
     catch (e) { alert('Não deu para ler o bloco: ' + e.message); return false; }
     setTimeout(() => confirmarImportacao(plano), 80);
   }, 'Analisar');
@@ -6042,12 +6198,13 @@ function faixaTarefa(t2) {
   return 'folg';
 }
 function diasLembrete(l) { return diasAte(l.data); }
-const RECORRENCIAS = [['', 'Não repete'], ['diaria', 'Todo dia'], ['semanal', 'Toda semana'], ['quinzenal', 'A cada 15 dias'], ['mensal', 'Todo mês'], ['anual', 'Todo ano']];
+const RECORRENCIAS = [['', 'Não repete'], ['uteis', 'Todo dia útil'], ['diaria', 'Todo dia'], ['semanal', 'Toda semana'], ['quinzenal', 'A cada 15 dias'], ['mensal', 'Todo mês'], ['anual', 'Todo ano']];
 function passoRecorrencia(rec) {
   const n = norm(rec);
   if (!n) return null;
   let m = n.match(/a cada (\d+) dias?/);
   if (m) return { d: +m[1] };
+  if (/\buteis\b|dias? ut(eis|il)/.test(n)) return { d: 1, uteis: true };
   if (/diari|todo dia|todos os dias/.test(n)) return { d: 1 };
   if (/quinzen|15 dias/.test(n)) return { d: 15 };
   if (/semanal|toda semana/.test(n)) return { d: 7 };
@@ -6059,21 +6216,25 @@ function passoRecorrencia(rec) {
   return null;
 }
 function rotuloRecorrencia(rec) { const r = RECORRENCIAS.find((x) => x[0] === rec); return r ? r[1] : rec; }
-/* próxima data depois de hoje, contando a partir da data atual do lembrete */
+function primeiroUtil(d) { let x = d; while (x.getDay() === 0 || x.getDay() === 6) x = new Date(x.getFullYear(), x.getMonth(), x.getDate() + 1); return x; }
+function proximoUtil(d) { return primeiroUtil(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)); }
+/* a k-ésima repetição depois da data base (mensal: o mesmo dia do mês, ou o último quando o mês é mais curto) */
+function ocorrencia(base, passo, k) {
+  if (passo.d) return new Date(base.getFullYear(), base.getMonth(), base.getDate() + passo.d * k);
+  const alvo = new Date(base.getFullYear(), base.getMonth() + passo.m * k, 1);
+  const ultimo = new Date(alvo.getFullYear(), alvo.getMonth() + 1, 0).getDate();
+  return new Date(alvo.getFullYear(), alvo.getMonth(), Math.min(base.getDate(), ultimo));
+}
+/* a vez seguinte do item: anda pelo menos uma repetição e, se ainda cair em hoje ou antes, segue até passar de hoje */
 function proximaOcorrencia(dataBR, passo) {
   const base = paraData(dataBR) || hojeData();
   const hoje = hojeData();
   let d = base;
   let k = 0;
-  while (d <= hoje && k < 1000) {
+  do {
     k++;
-    if (passo.d) d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + passo.d * k);
-    else {
-      const alvo = new Date(base.getFullYear(), base.getMonth() + passo.m * k, 1);
-      const ultimo = new Date(alvo.getFullYear(), alvo.getMonth() + 1, 0).getDate();
-      d = new Date(alvo.getFullYear(), alvo.getMonth(), Math.min(base.getDate(), ultimo));
-    }
-  }
+    d = passo.uteis ? proximoUtil(d) : ocorrencia(base, passo, k);
+  } while (d <= hoje && k < 1000);
   const pad = (n) => String(n).padStart(2, '0');
   return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
 }
@@ -6140,7 +6301,7 @@ function colarReuniao() {
     campo('Bloco da reunião', ta, 'Peça ao Claude, com a skill reuniao-tarefas-mp, para transformar a transcrição da reunião em bloco. Nada é gravado antes da tela de conferência.')
   ], () => {
     let r;
-    try { r = lerBlocoReuniao(ta.value); }
+    try { if (desviarBloco(ta.value, 'reuniao')) return true; r = lerBlocoReuniao(ta.value); }
     catch (e) { alert('Não deu para ler o bloco: ' + e.message); return false; }
     setTimeout(() => confirmarReuniao(r), 80);
   }, 'Analisar');
@@ -6159,9 +6320,9 @@ function confirmarReuniao(r) {
   const corpo = [
     el('p', { style: 'margin:0 0 8px' }, el('strong', {}, 'Reunião de ' + (r.data || 'data não informada')), r.participantes ? ' com ' + [].concat(r.participantes).join(', ') : ''),
     item(exps.length + ' expediente(s), ' + ligados + ' já no Controle (as tarefas deles ficam vinculadas; os demais ficam com o número em texto)'),
-    item(nTar + ' tarefa(s) → aba Tarefas, subseção da reunião'),
-    item(pend.length + ' lembrete(s) → aba Tarefas › Lembretes'),
-    item(oriNovas.length + ' orientação(ões) nova(s) de ' + ori.length + ' → aba Tarefas, Orientações permanentes'),
+    item(nTar + ' tarefa(s) → Calendário: no dia do prazo de cada uma; sem prazo, em "Sem data"'),
+    item(pend.length + ' lembrete(s) → Calendário: no dia de cada um; sem dia, em "Sem data"'),
+    item(oriNovas.length + ' orientação(ões) nova(s) de ' + ori.length + ' → pé da aba Calendário, Orientações permanentes'),
     item('Contexto e menções ficam guardados no arquivo, sem tela no app')
   ];
   if (jaExiste) corpo.push(el('div', { class: 'aviso' }, 'Já existe uma reunião com a mesma data e título. Se continuar, será gravada outra; apague a antiga depois se for repetição.'));
@@ -6220,12 +6381,14 @@ function importarReuniao(r) {
     db.orientacoes.push(o); reg.orientacaoIds.push(o.id);
   }
   db.reunioes.unshift(reg);
+  /* o que veio sem dia fica à vista em "Sem data" */
+  if (db.tarefas.some((t2) => t2.reuniaoId === reg.id && !t2.dataLimite) || db.lembretes.some((l) => l.reuniaoId === reg.id && !l.data)) CAL.semData = true;
   touch();
   render();
   recadoReuniao = 'Reunião gravada: ' + reg.tarefaIds.length + ' tarefa(s), ' + reg.lembreteIds.length + ' lembrete(s), ' + reg.orientacaoIds.length + ' orientação(ões).';
   recado(recadoReuniao);
 }
-/* v56: as orientações permanentes (vindas das reuniões) ficam no pé da aba Tarefas */
+/* as orientações permanentes (vindas das reuniões) ficam no pé da aba Calendário, recolhidas */
 function painelOrientacoes() {
   if (!db.orientacoes.length) return null;
   const chave = 'tk:orient';
@@ -6245,9 +6408,9 @@ const NOMES_DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta',
 function somarDias(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
 function ultimoDiaMes(a, m) { return new Date(a, m + 1, 0).getDate(); }
 function dataEmBR(d) { const p = (n) => String(n).padStart(2, '0'); return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear(); }
-function proximoDiaSemana(dow, incluirHoje) { const h = hojeData(); let k = (dow - h.getDay() + 7) % 7; if (k === 0 && !incluirHoje) k = 7; return somarDias(h, k); }
-function proximoDiaDoMes(n, incluirHoje) {
-  const h = hojeData();
+function proximoDiaSemana(dow, incluirHoje, base) { const h = base || hojeData(); let k = (dow - h.getDay() + 7) % 7; if (k === 0 && !incluirHoje) k = 7; return somarDias(h, k); }
+function proximoDiaDoMes(n, incluirHoje, base) {
+  const h = base || hojeData();
   const em = (a, m) => new Date(a, m, Math.min(n, ultimoDiaMes(a, m)));
   let d = em(h.getFullYear(), h.getMonth());
   if (d < h || (!incluirHoje && +d === +h)) { const m = new Date(h.getFullYear(), h.getMonth() + 1, 1); d = em(m.getFullYear(), m.getMonth()); }
@@ -6316,17 +6479,20 @@ const REGRAS_DATA = [
   }],
   [DESDE + '(?:(?:o|no|do)\\s+)?dia\\s+(\\d{1,2})(?![\\d/]|\\s+de\\s)', (m) => (+m[1] >= 1 && +m[1] <= 31 ? proximoDiaDoMes(+m[1], true) : null)]
 ].map((r) => [new RegExp(B0 + r[0] + B1, 'iu'), r[1]]);
-/* recorrência (só nos lembretes): devolve [valor, data inicial] */
+/* repetição: devolve [valor, data inicial]. b = dia escolhido no calendário (sem ele, conta de hoje) */
 const REGRAS_REC = [
-  ['tod[ao]s?\\s+(?:o\\s+)?dia\\s+(\\d{1,2})(?:\\s+de\\s+cada\\s+m[eê]s)?', (m) => (+m[1] >= 1 && +m[1] <= 31 ? ['mensal', proximoDiaDoMes(+m[1], true)] : null)],
-  ['tod[ao]s?\\s+(?:as\\s+|os\\s+)?' + DIA_RE + 's?(?:-feiras?)?', (m) => ['semanal', proximoDiaSemana(indiceDia(m[1]), true)]],
-  ['(?:tod[oa]s?\\s+(?:os\\s+)?dias|todo\\s+dia|diariamente)', () => ['diaria', hojeData()]],
-  ['(?:toda\\s+semana|semanalmente)', () => ['semanal', hojeData()]],
-  ['(?:a\\s+cada\\s+15\\s+dias|quinzenalmente)', () => ['quinzenal', hojeData()]],
-  ['a\\s+cada\\s+(\\d{1,3})\\s+dias', (m) => ['a cada ' + (+m[1]) + ' dias', hojeData()]],
-  ['(?:todo\\s+m[eê]s|mensalmente)', () => ['mensal', hojeData()]],
-  ['(?:todo\\s+ano|anualmente)', () => ['anual', hojeData()]]
+  ['tod[oa]s?\\s+(?:os\\s+)?dias?\\s+[úu]t(?:eis|il)', (m, b) => ['uteis', primeiroUtil(b || hojeData())]],
+  ['tod[ao]s?\\s+(?:o\\s+)?dia\\s+(\\d{1,2})(?:\\s+de\\s+cada\\s+m[eê]s)?', (m, b) => (+m[1] >= 1 && +m[1] <= 31 ? ['mensal', proximoDiaDoMes(+m[1], true, b)] : null)],
+  ['tod[ao]s?\\s+(?:as\\s+|os\\s+)?' + DIA_RE + 's?(?:-feiras?)?', (m, b) => ['semanal', proximoDiaSemana(indiceDia(m[1]), true, b)]],
+  ['(?:tod[oa]s?\\s+(?:os\\s+)?dias|todo\\s+dia|diariamente)', (m, b) => ['diaria', b || hojeData()]],
+  ['(?:toda\\s+semana|semanalmente)', (m, b) => ['semanal', b || hojeData()]],
+  ['(?:a\\s+cada\\s+15\\s+dias|quinzenalmente)', (m, b) => ['quinzenal', b || hojeData()]],
+  ['a\\s+cada\\s+(\\d{1,3})\\s+dias', (m, b) => ['a cada ' + (+m[1]) + ' dias', b || hojeData()]],
+  ['(?:todo\\s+m[eê]s|mensalmente)', (m, b) => ['mensal', b || hojeData()]],
+  ['(?:todo\\s+ano|anualmente)', (m, b) => ['anual', b || hojeData()]]
 ].map((r) => [new RegExp(B0 + r[0] + B1, 'iu'), r[1]]);
+/* hora: "14h", "14h30", "14:30", "às 9h" */
+const RE_HORA = new RegExp(B0 + '(?:[àa]s\\s+)?([01]?\\d|2[0-3])(?:h([0-5]\\d)?|:([0-5]\\d)h?)' + B1, 'iu');
 const RE_NUM_SIM = new RegExp(B0 + '(?:(?:n[oa]|d[oa]|ao|à|em)\\s+)?(?:(?:NF|PP|IC|PA|PIC|ICP|ACP|expediente|procedimento|proc\\.)\\s+)?(?<![\\d./])((?:\\d{1,5}\\.)?(?:\\d{1,3}\\.)?\\d{1,3}\\/\\d{4})(?![\\d/])', 'iu');
 const RE_NUM_CNJ = new RegExp(B0 + '(?:(?:n[oa]|d[oa]|ao|à|em)\\s+)?(?:(?:PJ|processo)\\s+)?(?<![\\d.])(\\d{7}-\\d{2}\\.\\d{4}\\.\\d\\.\\d{2}\\.\\d{4})(?![\\d])', 'iu');
 const RE_CAT = /(?<![\p{L}\d&])#([\p{L}\d][\p{L}\d_-]{0,30})/u;
@@ -6341,11 +6507,12 @@ function procsDoNumero(trecho, cnj) {
   return ativos.length ? ativos : todos;
 }
 function rotuloProcCurto(p) { const s = siglaClasse(p.classe); return (s && s !== 'Ação judicial' ? s + ' ' : '') + (p.numero || '(s/ nº)'); }
-/* devolve o texto limpo e o que foi reconhecido; ignorar: Set com 'data', 'rec', 'proc', 'cat' que o usuário recusou */
-function entenderLinha(texto, modo, ignorar, escolhaProc) {
+/* devolve o texto limpo e o que foi reconhecido; ignorar: Set com 'data', 'rec', 'proc', 'cat', 'hora' que o usuário recusou.
+   modo 'agenda' (calendário): entende tudo; baseDia = dia escolhido, de onde a repetição começa a contar */
+function entenderLinha(texto, modo, ignorar, escolhaProc, baseDia) {
   ignorar = ignorar || new Set();
   const orig = String(texto || '');
-  const r = { texto: orig.trim(), data: '', rec: '', procIds: [], candidatos: [], categoria: '', partes: [] };
+  const r = { texto: orig.trim(), data: '', hora: '', rec: '', procIds: [], candidatos: [], categoria: '', partes: [] };
   const cortes = [];
   /* o que já foi reconhecido vira espaço, para a próxima regra não pegar o mesmo trecho */
   const mascara = () => { let s = orig; for (const c of cortes) s = s.slice(0, c[0]) + ' '.repeat(c[1] - c[0]) + s.slice(c[1]); return s; };
@@ -6355,14 +6522,14 @@ function entenderLinha(texto, modo, ignorar, escolhaProc) {
     for (const [re, calc] of regras) {
       const m = re.exec(alvo);
       if (!m) continue;
-      const v = calc(m);
+      const v = calc(m, baseDia || null);
       if (!v) continue;
       if (!melhor || m.index < melhor.m.index || (m.index === melhor.m.index && m[0].length > melhor.m[0].length)) melhor = { m: m, v: v };
     }
     return melhor;
   };
   const marcar = (m, tipo) => { cortes.push([m.index, m.index + m[0].length]); r.partes.push({ tipo: tipo, trecho: m[0].trim() }); };
-  if (modo === 'lembrete' && !ignorar.has('rec')) {
+  if ((modo === 'lembrete' || modo === 'agenda') && !ignorar.has('rec')) {
     const a = achar(REGRAS_REC);
     if (a) { r.rec = a.v[0]; r.data = dataEmBR(a.v[1]); marcar(a.m, 'rec'); }
   }
@@ -6384,6 +6551,10 @@ function entenderLinha(texto, modo, ignorar, escolhaProc) {
         } else if (!r.candidatos.length) r.candidatos = cands.slice(0, 4);
       }
     }
+  }
+  if (modo === 'agenda' && !ignorar.has('hora')) {
+    const m = RE_HORA.exec(mascara());
+    if (m) { r.hora = String(m[1]).padStart(2, '0') + ':' + (m[2] || m[3] || '00'); marcar(m, 'hora'); }
   }
   if (!ignorar.has('data')) {
     const a = achar(REGRAS_DATA);
@@ -6413,13 +6584,6 @@ const ICONES_TK = {
   mais: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
 };
 const detalhesAbertos = new Set();
-const AGRUPAR_TK = [['prazo', 'Agrupar: prazo'], ['proc', 'Agrupar: procedimento'], ['reuniao', 'Agrupar: reunião']];
-function lerPrefTarefas() {
-  let pref = {};
-  try { pref = JSON.parse(lerLocal('ge:tarefas') || '{}') || {}; } catch (e) { pref = {}; }
-  if (AGRUPAR_TK.some((a) => a[0] === pref.agrupar)) ST.agrupar = pref.agrupar;
-}
-function guardarPrefTarefas() { guardarLocal('ge:tarefas', JSON.stringify({ agrupar: ST.agrupar })); }
 /* dia (no fuso daqui) em que algo ISO aconteceu */
 function diaLocal(iso) {
   if (!iso) return '';
@@ -6429,7 +6593,7 @@ function diaLocal(iso) {
   return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
 }
 function concluidasHoje() { const hj = hojeStr(); return db.tarefas.filter((t2) => t2.concluida && diaLocal(t2.concluidaEm) === hj).length; }
-/* prazo em palavras: "3 dias atrasada", "vence amanhã", "vence sexta, 10/10" */
+/* o dia em palavras: "3 dias atrasada", "hoje", "amanhã", "sexta, 10/10" */
 function rotuloVence(t2) {
   if (t2.concluida) {
     const dl = diaLocal(t2.concluidaEm);
@@ -6438,17 +6602,9 @@ function rotuloVence(t2) {
   const d = diasAte(t2.dataLimite);
   if (d === null) return null;
   if (d < 0) return { txt: (d === -1 ? '1 dia' : Math.abs(d) + ' dias') + ' atrasada', cls: 'late' };
-  if (d === 0) return { txt: 'vence hoje', cls: 'soon' };
-  if (d === 1) return { txt: 'vence amanhã', cls: 'soon' };
-  return { txt: 'vence ' + rotuloData(t2.dataLimite), cls: d <= 7 ? 'prox' : '' };
-}
-function faixaPorData(t2) {
-  const d = diasAte(t2.dataLimite);
-  if (d === null) return '';
-  if (d < 0) return 'venc';
-  if (d === 0) return 'hoje';
-  if (d <= 7) return 'prox';
-  return 'folg';
+  if (d === 0) return { txt: 'hoje', cls: 'soon' };
+  if (d === 1) return { txt: 'amanhã', cls: 'soon' };
+  return { txt: rotuloData(t2.dataLimite), cls: d <= 7 ? 'prox' : '' };
 }
 function botaoIcone(tipo, titulo, acao, texto) {
   const b = el('button', { type: 'button', class: 'c-ic tk-ic tk-' + tipo, title: titulo, 'aria-label': titulo });
@@ -6482,18 +6638,25 @@ function teclaLinhaTk(e, row, alternar, editar) {
   } else if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); alternar(); }
   else if (e.key === 'Enter') { e.preventDefault(); editar(); }
 }
-function alternarTarefa(t2, ck) {
-  const foto = fotoBase();
+/* marca ou desmarca. A tarefa que repete não conclui: pula para a próxima data. Devolve 'adiada', 'feita' ou 'reaberta' */
+function marcarTarefa(t2) {
+  const passo = !t2.concluida ? passoRecorrencia(t2.recorrencia) : null;
+  if (passo && t2.dataLimite) { t2.dataLimite = proximaOcorrencia(t2.dataLimite, passo); touch(); return 'adiada'; }
   t2.concluida = !t2.concluida;
   t2.concluidaEm = t2.concluida ? new Date().toISOString() : '';
-  if (t2.concluida) recemConcluidas.add(t2.id); else recemConcluidas.delete(t2.id);
-  if (ck) ck.classList.add('pop');
   touch();
-  const id = t2.id, feita = t2.concluida;
+  return t2.concluida ? 'feita' : 'reaberta';
+}
+function alternarTarefa(t2, ck) {
+  const foto = fotoBase();
+  const r = marcarTarefa(t2);
+  if (ck) ck.classList.add('pop');
+  const id = t2.id;
   setTimeout(() => {
     render();
     focarLinhaTk(id);
-    if (feita) oferecerDesfazer('Tarefa concluída · ' + concluidasHoje() + ' hoje.', foto);
+    if (r === 'adiada') oferecerDesfazer('Feito desta vez. Volta ' + (diasAte(t2.dataLimite) === 1 ? 'amanhã' : 'em ' + rotuloData(t2.dataLimite)) + '.', foto);
+    else if (r === 'feita') oferecerDesfazer('Tarefa concluída · ' + concluidasHoje() + ' hoje.', foto);
   }, ck ? 280 : 0);
 }
 function excluirTarefa(t2) {
@@ -6507,7 +6670,7 @@ function adiarTarefa(t2, nova) {
   t2.dataLimite = nova;
   touch(); render();
   focarLinhaTk(t2.id);
-  oferecerDesfazer(nova ? 'Novo prazo: ' + rotuloData(nova) + '.' : 'Prazo retirado.', foto);
+  oferecerDesfazer(nova ? 'Passado para ' + rotuloData(nova) + '.' : 'Ficou sem data.', foto);
 }
 /* opções de data em um menu: amanhã, próxima segunda, +1 semana, escolher */
 function menuDatas(anchor, atualBR, aoEscolher, opcoes) {
@@ -6517,7 +6680,7 @@ function menuDatas(anchor, atualBR, aoEscolher, opcoes) {
   const base = atual && atual > h ? atual : h;
   const lista = [];
   if (opcoes.comHoje) lista.push(['Hoje', h]);
-  lista.push(['Amanhã', somarDias(h, 1)], ['Próxima segunda', proximoDiaSemana(1, false)], [atual && atual > h ? '+1 semana no prazo' : 'Daqui a 1 semana', somarDias(base, 7)]);
+  lista.push(['Amanhã', somarDias(h, 1)], ['Próxima segunda', proximoDiaSemana(1, false)], [atual && atual > h ? 'Uma semana depois' : 'Daqui a 1 semana', somarDias(base, 7)]);
   const itens = lista.map((par) => el('button', { type: 'button', class: 'pop-item', role: 'menuitem', onclick: () => { fecharPopover(); aoEscolher(dataEmBR(par[1])); } },
     el('span', {}, par[0]), el('span', { class: 'pop-sub' }, rotuloDiaCurto(dataEmBR(par[1])))));
   const inpData = el('input', { type: 'date', class: 'pop-data', value: paraISO(atualBR) || '', 'aria-label': 'Escolher data' });
@@ -6531,7 +6694,7 @@ function mudarDataLembrete(l, nova) {
   const foto = fotoBase();
   l.data = nova;
   touch(); render(); focarLinhaTk(l.id);
-  oferecerDesfazer(nova ? 'Nova data: ' + rotuloData(nova) + '.' : 'Data retirada.', foto);
+  oferecerDesfazer(nova ? 'Passado para ' + rotuloData(nova) + '.' : 'Ficou sem data.', foto);
 }
 function excluirLembrete(l) {
   const foto = fotoBase();
@@ -6544,10 +6707,10 @@ function menuLinhaTk(anchor, tipo, x) {
   const item = (rot, acao) => el('button', { type: 'button', class: 'pop-item', role: 'menuitem', onclick: () => { fecharPopover(); acao(); } }, rot);
   const itens = [];
   if (tipo === 'tarefa') {
-    if (!x.concluida) itens.push(item(x.dataLimite ? 'Adiar…' : 'Pôr prazo…', () => menuDatas(anchor, x.dataLimite, (nova) => adiarTarefa(x, nova), { comHoje: !x.dataLimite, semPrazo: 'Tirar o prazo', direita: true })));
+    if (!x.concluida) itens.push(item(x.dataLimite ? 'Mudar o dia…' : 'Pôr no calendário…', () => menuDatas(anchor, x.dataLimite, (nova) => adiarTarefa(x, nova), { comHoje: !x.dataLimite || diasAte(x.dataLimite) < 0, semPrazo: 'Tirar o dia (fica sem data)', direita: true })));
     itens.push(item('Editar', () => formTarefa(x)), item('Excluir', () => excluirTarefa(x)));
   } else {
-    if (x.ativo) itens.push(item(x.data ? 'Mudar a data…' : 'Pôr data…', () => menuDatas(anchor, x.data, (nova) => mudarDataLembrete(x, nova), { comHoje: true, semPrazo: 'Tirar a data', direita: true })));
+    if (x.ativo) itens.push(item(x.data ? 'Mudar o dia…' : 'Pôr no calendário…', () => menuDatas(anchor, x.data, (nova) => mudarDataLembrete(x, nova), { comHoje: true, semPrazo: 'Tirar o dia (fica sem data)', direita: true })));
     itens.push(item('Editar', () => formLembrete(x)), item('Excluir', () => excluirLembrete(x)));
   }
   abrirPopover(anchor, itens, { menu: true, classe: 'pop-menu', direita: true });
@@ -6557,14 +6720,18 @@ function linhaTarefa(t2, opcoes) {
   const feita = !!t2.concluida;
   const termo = opcoes.termo || '';
   const row = el('div', { class: 'tk-row' + (feita ? ' feita' : ''), tabindex: '0', 'data-id': t2.id, role: 'listitem', 'aria-label': t2.texto });
-  const ck = el('button', { type: 'button', class: 'ck' + (feita ? ' on' : ''), title: feita ? 'Reabrir tarefa' : 'Concluir tarefa', 'aria-label': feita ? 'Reabrir tarefa' : 'Concluir tarefa', 'aria-pressed': String(feita) });
+  const passo = passoRecorrencia(t2.recorrencia);
+  const tituloCk = feita ? 'Reabrir tarefa' : passo && t2.dataLimite ? 'Marcar feito desta vez (volta em ' + proximaOcorrencia(t2.dataLimite, passo) + ')' : 'Concluir tarefa';
+  const ck = el('button', { type: 'button', class: 'ck' + (feita ? ' on' : ''), title: tituloCk, 'aria-label': tituloCk, 'aria-pressed': String(feita) });
   ck.addEventListener('click', (e) => { e.stopPropagation(); alternarTarefa(t2, ck); });
   ck.addEventListener('keydown', (e) => e.stopPropagation());
   const main = el('div', { class: 'tk-main' });
-  main.append(el('div', { class: 'tk-l1' }, el('span', { class: 'tk-tx' }, realcar(t2.texto || '(sem texto)', termo))));
+  main.append(el('div', { class: 'tk-l1' }, t2.hora ? el('span', { class: 'tk-hora' }, t2.hora) : null, el('span', { class: 'tk-tx' }, realcar(t2.texto || '(sem texto)', termo))));
   const l2 = el('div', { class: 'tk-l2' });
   const v = rotuloVence(t2);
-  if (v) l2.append(el('span', { class: 'tk-due ' + v.cls }, v.txt));
+  /* na lista de um dia, o dia já está dito: só avisa do atraso */
+  if (v && !(opcoes.noDia && v.cls !== 'late')) l2.append(el('span', { class: 'tk-due ' + v.cls }, v.txt));
+  if (t2.recorrencia) l2.append(el('span', { class: 'tk-rec', title: passo ? 'Ao marcar, pula para a próxima data' : 'Repetição não reconhecida: edite e escolha na lista' }, '↻ ' + rotuloRecorrencia(t2.recorrencia).toLowerCase()));
   const procs = (t2.procedimentoIds || []).map(acharProc).filter(Boolean);
   if (!opcoes.semProc) for (const p of procs) l2.append(chipProcTarefa(p));
   if (!procs.length && t2.expedienteRef) l2.append(el('span', { class: 'tk-exp mono', title: 'Expediente citado na reunião (não está no Controle)' }, realcar(t2.expedienteRef, termo)));
@@ -6589,9 +6756,10 @@ function linhaTarefa(t2, opcoes) {
   if (l2.childNodes.length) main.append(l2);
   if (det) main.append(det);
   const acoes = el('div', { class: 'tk-acoes' });
-  if (!feita) acoes.append(botaoIcone('adiar', t2.dataLimite ? 'Adiar' : 'Pôr prazo', (b) => menuDatas(b, t2.dataLimite, (nova) => adiarTarefa(t2, nova), { comHoje: !t2.dataLimite, semPrazo: 'Tirar o prazo', direita: true })));
+  if (!feita) acoes.append(botaoIcone('adiar', t2.dataLimite ? 'Mudar o dia' : 'Pôr no calendário', (b) => menuDatas(b, t2.dataLimite, (nova) => adiarTarefa(t2, nova), { comHoje: !t2.dataLimite || diasAte(t2.dataLimite) < 0, semPrazo: 'Tirar o dia (fica sem data)', direita: true })));
   acoes.append(botaoIcone('editar', 'Editar', () => formTarefa(t2)), botaoIcone('excluir', 'Excluir', () => excluirTarefa(t2), '×'));
   row.append(ck, main, acoes, botaoIcone('mais', 'Mais ações', (b) => menuLinhaTk(b, 'tarefa', t2), '⋯'));
+  if (!feita) arrastavel(row, 'tarefa', t2.id);
   row.addEventListener('click', () => formTarefa(t2));
   row.addEventListener('keydown', (e) => teclaLinhaTk(e, row, () => alternarTarefa(t2, null), () => formTarefa(t2)));
   return row;
@@ -6624,7 +6792,7 @@ function linhaLembrete(l, opcoes) {
       else if (d === 1) cls = 'soon';
       else if (d <= 7) cls = 'prox';
     }
-    l2.append(el('span', { class: 'tk-due ' + cls }, txt));
+    if (!(opcoes.noDia && cls !== 'late')) l2.append(el('span', { class: 'tk-due ' + cls }, txt));
   }
   if (l.recorrencia) l2.append(el('span', { class: 'tk-rec', title: passo ? 'Ao dispensar, volta na próxima data' : 'Repetição não reconhecida: edite e escolha na lista' }, '↻ ' + rotuloRecorrencia(l.recorrencia).toLowerCase()));
   for (const p of (l.procedimentoIds || []).map(acharProc).filter(Boolean)) l2.append(chipProcTarefa(p));
@@ -6632,39 +6800,31 @@ function linhaLembrete(l, opcoes) {
   if (reu && !opcoes.semReuniao) l2.append(chipReuniao(reu));
   if (l2.childNodes.length) main.append(l2);
   const acoes = el('div', { class: 'tk-acoes' });
-  if (l.ativo) acoes.append(botaoIcone('adiar', l.data ? 'Mudar a data' : 'Pôr data', (b) => menuDatas(b, l.data, (nova) => mudarDataLembrete(l, nova), { comHoje: true, semPrazo: 'Tirar a data', direita: true })));
+  if (l.ativo) acoes.append(botaoIcone('adiar', l.data ? 'Mudar o dia' : 'Pôr no calendário', (b) => menuDatas(b, l.data, (nova) => mudarDataLembrete(l, nova), { comHoje: true, semPrazo: 'Tirar o dia (fica sem data)', direita: true })));
   acoes.append(botaoIcone('editar', 'Editar', () => formLembrete(l)), botaoIcone('excluir', 'Excluir', () => excluirLembrete(l), '×'));
   row.append(ck, main, acoes, botaoIcone('mais', 'Mais ações', (b) => menuLinhaTk(b, 'lembrete', l), '⋯'));
+  if (l.ativo) arrastavel(row, 'lembrete', l.id);
   row.addEventListener('click', () => formLembrete(l));
   row.addEventListener('keydown', (e) => teclaLinhaTk(e, row, agir, () => formLembrete(l)));
   return row;
 }
 function painelTk(linhas) { const p = el('div', { class: 'tk-painel', role: 'list' }); for (const x of linhas) p.append(x); return p; }
 
-/* linha rápida: uma frase vira tarefa (ou lembrete) com prazo, procedimento e categoria */
-function barraRapida(modo) {
-  const ehL = modo === 'lembrete';
+/* linha rápida: uma frase vira tarefa no dia escolhido, com hora, repetição, procedimento e categoria */
+function barraRapida(opc) {
+  opc = opc || {};
+  const diaBR = opc.dia || '';
+  const base = paraData(diaBR);
   const ignorar = new Set();
   let escolha = '';
-  const estreita = typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 720px)').matches;
-  const inp = el('input', { type: 'text', class: 'c-busca tq-inp', id: 'tq-inp', autocomplete: 'off', spellcheck: 'true', 'aria-label': ehL ? 'Novo lembrete' : 'Nova tarefa', title: 'Atalho: tecla N',
-    placeholder: ehL ? (estreita ? 'Novo lembrete… ex.: toda segunda' : 'Novo lembrete… ex.: Relatório para a Promotora toda segunda') : (estreita ? 'Nova tarefa… ex.: ligar amanhã' : 'Nova tarefa… ex.: Reiterar ofício 1.829/2026 sexta #minutar') });
+  const inp = el('input', { type: 'text', class: 'c-busca tq-inp', id: opc.id || 'tq-inp', autocomplete: 'off', spellcheck: 'true', 'aria-label': diaBR ? 'Anotar em ' + diaBR : 'Anotar sem data',
+    title: 'Escreva e tecle Enter. Entende o número do procedimento, a hora ("14h"), a repetição ("toda segunda", "todo dia útil") e a categoria ("#cobrar").' + (diaBR ? ' Atalho: tecla N.' : ''),
+    placeholder: diaBR ? 'Anotar neste dia…' : 'Anotar sem data…' });
   const mais = el('span', { class: 'c-lupa', 'aria-hidden': 'true' });
   mais.innerHTML = ICONES_TK.mais;
-  const btData = botaoIcone('calendario', ehL ? 'Escolher a data' : 'Escolher o prazo', (b) => menuDatas(b, atual ? atual.data : '', (nova) => {
-    /* troca a data reconhecida (se houver) pela escolhida, no próprio texto */
-    let s = inp.value;
-    const r = entenderLinha(s, modo, new Set(['rec', 'proc', 'cat']), '');
-    const parte = r.partes.find((x) => x.tipo === 'data');
-    if (parte) s = s.replace(parte.trecho, '').replace(/\s{2,}/g, ' ').trim();
-    inp.value = (s ? s + ' ' : '') + (nova ? 'até ' + dataCurtaBR(nova) : '');
-    ignorar.delete('data');
-    desenhar(); inp.focus();
-  }, { comHoje: true }));
-  btData.classList.add('tq-cal');
   const prev = el('div', { class: 'tq-prev', 'aria-live': 'polite' });
   let atual = null;
-  const ler = () => { atual = entenderLinha(inp.value, modo, ignorar, escolha); return atual; };
+  const ler = () => { atual = entenderLinha(inp.value, 'agenda', ignorar, escolha, base); return atual; };
   const chip = (tipo, rot, val) => {
     const x = el('button', { type: 'button', class: 'tq-x', title: 'Não era isso: deixar no texto', 'aria-label': 'Ignorar ' + rot.toLowerCase() }, '×');
     x.addEventListener('click', () => { ignorar.add(tipo); desenhar(); inp.focus(); });
@@ -6674,8 +6834,10 @@ function barraRapida(modo) {
     prev.innerHTML = '';
     if (!inp.value.trim()) { ignorar.clear(); escolha = ''; atual = null; prev.classList.remove('on'); return; }
     const r = ler();
-    if (r.rec) prev.append(chip('rec', 'Repete', rotuloRecorrencia(r.rec).toLowerCase()));
-    if (r.data) prev.append(chip('data', ehL ? 'Data' : 'Prazo', rotuloData(r.data)));
+    const comData = r.partes.some((x) => x.tipo === 'data');
+    if (r.rec) prev.append(chip('rec', 'Repete', rotuloRecorrencia(r.rec).toLowerCase() + (!comData && r.data && r.data !== diaBR ? ', a partir de ' + rotuloDiaCurto(r.data) : '')));
+    if (comData) prev.append(chip('data', 'Dia', rotuloDiaCurto(r.data)));
+    if (r.hora) prev.append(chip('hora', 'Hora', r.hora));
     for (const id of r.procIds) { const p = acharProc(id); if (p) prev.append(chip('proc', 'Procedimento', rotuloProcCurto(p))); }
     if (r.candidatos.length) {
       const box = el('span', { class: 'tq-escolha' }, el('span', { class: 'muted' }, 'Qual procedimento?'));
@@ -6683,264 +6845,77 @@ function barraRapida(modo) {
       prev.append(box);
     }
     if (r.categoria) prev.append(chip('cat', 'Categoria', r.categoria));
-    if (r.partes.length && r.texto !== inp.value.trim()) prev.append(el('span', { class: 'tq-titulo' }, el('span', { class: 'muted' }, ehL ? 'Lembrete: ' : 'Tarefa: '), r.texto));
+    if (r.partes.length && r.texto !== inp.value.trim()) prev.append(el('span', { class: 'tq-titulo' }, el('span', { class: 'muted' }, 'Fica: '), r.texto));
     prev.classList.toggle('on', prev.childNodes.length > 0);
   }
+  const nova = (r) => normTarefa({ texto: r ? r.texto : '', dataLimite: (r && r.data) || diaBR, hora: r ? r.hora : '', recorrencia: r && ((r.data || diaBR)) ? r.rec : '', categoria: r ? r.categoria : '', procedimentoIds: r ? r.procIds : [], ordem: proximaOrdem(db.tarefas) });
   const salvar = () => {
     if (!inp.value.trim()) return;
     const r = ler();
-    if (ehL) db.lembretes.push(normLembrete({ texto: r.texto, data: r.data, recorrencia: r.rec, procedimentoIds: r.procIds }));
-    else db.tarefas.push(normTarefa({ texto: r.texto, dataLimite: r.data, categoria: r.categoria, procedimentoIds: r.procIds, ordem: proximaOrdem(db.tarefas) }));
+    const foto = fotoBase();
+    const t2 = nova(r);
+    db.tarefas.push(t2);
     touch();
     render();
-    const novo = document.getElementById('tq-inp');
+    const novo = document.getElementById(inp.id);
     if (novo) novo.focus();
-    recado((ehL ? 'Lembrete criado' : 'Tarefa criada') + (r.data ? ' · ' + (ehL ? rotuloData(r.data) : 'vence ' + rotuloData(r.data)) : '') + (r.rec ? ' · ↻ ' + rotuloRecorrencia(r.rec).toLowerCase() : '') + '.');
+    oferecerDesfazer('Anotado' + (t2.dataLimite ? ' em ' + rotuloDiaCurto(t2.dataLimite) : ' sem data') + (t2.hora ? ', ' + t2.hora : '') + (t2.recorrencia ? ' · ↻ ' + rotuloRecorrencia(t2.recorrencia).toLowerCase() : '') + '.', foto);
   };
   inp.addEventListener('input', desenhar);
   inp.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { e.preventDefault(); salvar(); }
     else if (e.key === 'Escape' && inp.value) { e.preventDefault(); e.stopPropagation(); inp.value = ''; desenhar(); }
   });
-  const detalhada = el('button', { type: 'button', class: 'btn ghost sm', title: 'Abrir o formulário completo com o que já foi digitado', onclick: () => {
-    const r = inp.value.trim() ? ler() : null;
-    if (ehL) formLembrete(null, r ? { texto: r.texto, data: r.data, recorrencia: r.rec, procedimentoIds: r.procIds } : null);
-    else if (r) formTarefa(normTarefa({ texto: r.texto, dataLimite: r.data, categoria: r.categoria, procedimentoIds: r.procIds }), true);
-    else formTarefa();
-  } }, ehL ? 'Detalhado…' : 'Detalhada…');
-  return el('div', { class: 'tq' }, el('div', { class: 'tq-linha' }, el('div', { class: 'c-busca-wrap tq-campo' }, mais, inp, btData), detalhada), prev);
+  const detalhada = botaoIcone('editar', 'Abrir o formulário completo com o que já foi digitado', () => formTarefa(nova(inp.value.trim() ? ler() : null), true));
+  detalhada.classList.add('tq-cal');
+  return el('div', { class: 'tq' }, el('div', { class: 'tq-linha' }, el('div', { class: 'c-busca-wrap tq-campo' }, mais, inp, detalhada)), prev);
 }
 
-function telaTarefas() {
-  const c = el('div', { class: 'tarefas' });
-  const sub = el('div', { class: 'subnav' });
-  const abas = [['tarefas', 'Tarefas', db.tarefas.filter((t2) => !t2.concluida).length], ['lembretes', 'Lembretes', db.lembretes.filter((l) => l.ativo).length]];
-  for (const par of abas) {
-    sub.append(el('button', {
-      class: 'subaba' + (ST.subaba === par[0] ? ' ativa' : ''),
-      onclick: () => { if (ST.subaba !== par[0]) recemConcluidas.clear(); ST.subaba = par[0]; render(); }
-    }, par[1], par[2] ? el('span', { class: 'cont' }, String(par[2])) : null));
-  }
-  c.append(sub);
-  if (ST.subaba === 'lembretes') c.append(telaLembretes());
-  else {
-    c.append(telaTarefasLista());
-    const po = painelOrientacoes();
-    if (po) c.append(po);
-  }
-  return c;
-}
-
-/* --- tarefas --- */
-function telaTarefasLista() {
-  const c = el('div');
-  c.append(barraRapida('tarefa'));
-  const pend = (t2) => !t2.concluida;
-  const paraHoje = (t2) => !t2.concluida && (faixaTarefa(t2) === 'venc' || faixaTarefa(t2) === 'hoje');
-  if (ST.filtroTarefa === 'todas') ST.filtroTarefa = 'pendentes';
-  const seg = el('div', { class: 'seg', role: 'tablist', 'aria-label': 'Mostrar' });
-  for (const par of [['pendentes', 'Pendentes', db.tarefas.filter(pend).length], ['hoje', 'Para hoje', db.tarefas.filter(paraHoje).length], ['concluidas', 'Concluídas', db.tarefas.filter((t2) => t2.concluida).length]]) {
-    seg.append(el('button', { type: 'button', role: 'tab', class: ST.filtroTarefa === par[0] ? 'on' : '', 'aria-selected': String(ST.filtroTarefa === par[0]),
-      onclick: () => { ST.filtroTarefa = par[0]; recemConcluidas.clear(); render(); } }, par[1], el('span', { class: 'n' }, String(par[2]))));
-  }
-  const busca = el('input', { type: 'search', class: 'c-busca', id: 'busca-tarefas', placeholder: 'Buscar nas tarefas…', value: ST.busca, autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Buscar nas tarefas', title: 'Atalho: tecla /' });
-  const lupa = el('span', { class: 'c-lupa', 'aria-hidden': 'true' });
-  lupa.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
-  const selAgr = el('select', { class: 'c-sel', 'aria-label': 'Agrupar por' });
-  for (const a of AGRUPAR_TK) selAgr.append(el('option', { value: a[0] }, a[1]));
-  selAgr.value = ST.agrupar || 'prazo';
-  if (ST.filtroTarefa === 'concluidas') selAgr.disabled = true;
-  const nHoje = concluidasHoje();
-  c.append(el('div', { class: 'c-ferr tk-ferr' }, seg, el('div', { class: 'c-busca-wrap' }, lupa, busca), selAgr,
-    nHoje ? el('span', { class: 'tk-feitas', title: 'Tarefas concluídas hoje' }, '✓ ' + nHoje + (nHoje === 1 ? ' concluída hoje' : ' concluídas hoje')) : null));
-  const listaBox = el('div', { class: 'tk-lista' });
-  c.append(listaBox);
-  const desenharLista = () => {
-    listaBox.innerHTML = '';
-    const termo = norm(ST.busca);
-    let lista = db.tarefas.slice();
-    if (termo) {
-      lista = lista.filter((t2) => {
-        const r = t2.reuniaoId ? acharReuniao(t2.reuniaoId) : null;
-        return norm([t2.texto, t2.detalhe, t2.categoria, t2.expedienteRef, (t2.procedimentoIds || []).map((id) => { const p = acharProc(id); return p ? procLabel(id) + ' ' + (p.titulo || '') : ''; }).join(' '), r ? r.data + ' ' + r.titulo : ''].join(' ')).indexOf(termo) !== -1;
-      });
-    }
-    if (ST.filtroTarefa === 'concluidas') lista = lista.filter((t2) => t2.concluida);
-    else if (ST.filtroTarefa === 'hoje') lista = lista.filter((t2) => paraHoje(t2) || recemConcluidas.has(t2.id));
-    else lista = lista.filter((t2) => pend(t2) || recemConcluidas.has(t2.id));
-    if (!lista.length) {
-      listaBox.append(el('div', { class: 'c-vazio' }, el('p', {}, termo ? 'Nenhuma tarefa com "' + ST.busca + '" aqui.' : ST.filtroTarefa === 'concluidas' ? 'Nenhuma tarefa concluída.' : ST.filtroTarefa === 'hoje' ? 'Nada atrasado nem para hoje.' : 'Nenhuma tarefa pendente.')));
-      return;
-    }
-    const porPrazo = (a, b) => {
-      const da = paraData(a.dataLimite), dbb = paraData(b.dataLimite);
-      if (da && dbb && +da !== +dbb) return da - dbb;
-      if (da && !dbb) return -1;
-      if (!da && dbb) return 1;
-      return (a.ordem || 0) - (b.ordem || 0);
-    };
-    const grupos = [];
-    const grupo = (chave, titulo, itens, extra) => grupos.push(Object.assign({ chave: chave, titulo: titulo, itens: itens }, extra || {}));
-    if (ST.filtroTarefa === 'concluidas') {
-      const porDia = new Map();
-      for (const t2 of lista.slice().sort((a, b) => (b.concluidaEm || '').localeCompare(a.concluidaEm || ''))) {
-        const dl = diaLocal(t2.concluidaEm) || '?';
-        if (!porDia.has(dl)) porDia.set(dl, []);
-        porDia.get(dl).push(t2);
-      }
-      for (const [dl, itens] of porDia) grupo('tk:c:' + dl, dl === hojeStr() ? 'Hoje' : dl === '?' ? 'Sem data' : (rotuloData(dl) === 'ontem' ? 'Ontem' : rotuloData(dl)), itens);
-    } else if (ST.agrupar === 'proc') {
-      const porProc = new Map();
-      const sem = [];
-      for (const t2 of lista) {
-        const ps = (t2.procedimentoIds || []).filter((id) => acharProc(id));
-        if (!ps.length) { sem.push(t2); continue; }
-        for (const id of ps) { if (!porProc.has(id)) porProc.set(id, []); porProc.get(id).push(t2); }
-      }
-      const prazoMin = (itens) => Math.min(...itens.map((t2) => { const d = paraData(t2.dataLimite); return d ? +d : Infinity; }));
-      const ids = Array.from(porProc.keys()).sort((a, b) => prazoMin(porProc.get(a)) - prazoMin(porProc.get(b)) || (acharProc(a).numero || '').localeCompare(acharProc(b).numero || ''));
-      for (const id of ids) grupo('tk:p:' + id, rotuloProcCurto(acharProc(id)), porProc.get(id).sort(porPrazo), { proc: acharProc(id) });
-      if (sem.length) grupo('tk:p:-', 'Sem procedimento', sem.sort(porPrazo));
-    } else if (ST.agrupar === 'reuniao') {
-      const porReu = new Map();
-      const sem = [];
-      for (const t2 of lista) { const r = t2.reuniaoId ? acharReuniao(t2.reuniaoId) : null; if (!r) { sem.push(t2); continue; } if (!porReu.has(r.id)) porReu.set(r.id, []); porReu.get(r.id).push(t2); }
-      const ids = Array.from(porReu.keys()).sort((a, b) => (paraData(acharReuniao(b).data) || 0) - (paraData(acharReuniao(a).data) || 0));
-      for (const id of ids) { const r = acharReuniao(id); grupo('tk:r:' + id, 'Reunião de ' + r.data + (r.titulo ? ' · ' + r.titulo : ''), porReu.get(id).sort(porPrazo), { reuniao: r }); }
-      if (sem.length) grupo('tk:r:-', 'Fora de reunião', sem.sort(porPrazo));
-    } else {
-      const b = { venc: [], hoje: [], prox: [], folg: [], sem: [] };
-      const reus = new Map();
-      for (const t2 of lista) {
-        if (t2.reuniaoId && !t2.dataLimite) {
-          const r = acharReuniao(t2.reuniaoId);
-          const k = r ? r.id : '?';
-          if (!reus.has(k)) reus.set(k, { r: r, itens: [] });
-          reus.get(k).itens.push(t2);
-          continue;
-        }
-        const f = faixaPorData(t2);
-        (b[f] || b.sem).push(t2);
-      }
-      grupo('tk:atrasadas', 'Atrasadas', b.venc.sort(porPrazo), { classe: 'g-venc' });
-      grupo('tk:hoje', 'Hoje', b.hoje.sort(porPrazo), { classe: 'g-sete' });
-      const rs = Array.from(reus.values()).sort((x, y) => (paraData(y.r && y.r.data) || 0) - (paraData(x.r && x.r.data) || 0));
-      for (const x of rs) grupo('tk:reu:' + (x.r ? x.r.id : '?'), 'Da reunião de ' + (x.r ? x.r.data : '?'), x.itens.sort(porPrazo), { reuniao: x.r, semReuniao: true });
-      grupo('tk:prox', 'Próximos 7 dias', b.prox.sort(porPrazo));
-      grupo('tk:folg', 'Futuras', b.folg.sort(porPrazo));
-      grupo('tk:sem', 'Sem prazo', b.sem.sort(porPrazo));
-    }
-    for (const g of grupos) {
-      if (!g.itens.length) continue;
-      const fechado = dobradas.has(g.chave);
-      const cab = el('button', { type: 'button', class: 'c-grupo tk-grupo' + (g.classe ? ' ' + g.classe : ''), 'aria-expanded': String(!fechado) },
-        el('span', { class: 'seta-dobra' }, fechado ? '▸' : '▾'), g.titulo, el('span', { class: 'c-grupo-n' }, String(g.itens.length)),
-        g.proc ? el('span', { class: 'tk-grupo-sub' }, recorte(tituloVisivel(g.proc), 70)) : null, el('span', { class: 'srule' }));
-      cab.addEventListener('click', () => { if (dobradas.has(g.chave)) dobradas.delete(g.chave); else dobradas.add(g.chave); desenharLista(); });
-      const linhaCab = el('div', { class: 'tk-grupo-l' }, cab);
-      if (g.proc) linhaCab.append(el('button', { type: 'button', class: 'tk-grupo-ir', title: 'Abrir no Controle', onclick: () => abrirProc(g.proc.id) }, 'Controle ↗'));
-      listaBox.append(linhaCab);
-      if (!fechado) listaBox.append(painelTk(g.itens.map((t2) => linhaTarefa(t2, { termo: termo, semReuniao: g.semReuniao || !!g.reuniao, semProc: !!g.proc && (t2.procedimentoIds || []).length === 1 }))));
-    }
-  };
-  busca.addEventListener('input', () => { ST.busca = busca.value; desenharLista(); });
-  busca.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { const r = listaBox.querySelector('.tk-row'); if (r) { e.preventDefault(); r.focus(); } } });
-  selAgr.addEventListener('change', () => { ST.agrupar = selAgr.value; guardarPrefTarefas(); desenharLista(); });
-  desenharLista();
-  return c;
-}
 function formTarefa(t2, preNova) {
   const txt = areaTexto(t2 && t2.texto, 3);
-  txt.placeholder = 'O que precisa ser feito?';
+  txt.placeholder = 'O que precisa ser feito ou lembrado?';
   const dataL = el('input', { type: 'date', value: t2 && t2.dataLimite ? paraISO(t2.dataLimite) : '' });
-  const cat = texto(t2 && t2.categoria, { placeholder: 'ex.: minutar, requisitar', list: 'dl-categorias', autocomplete: 'off' });
+  const horaL = el('input', { type: 'time', value: (t2 && t2.hora) || '' });
+  const rec = el('select');
+  for (const r of RECORRENCIAS) rec.append(el('option', { value: r[0] }, r[1]));
+  if (t2 && t2.recorrencia && !RECORRENCIAS.some((r) => r[0] === t2.recorrencia)) rec.append(el('option', { value: t2.recorrencia }, t2.recorrencia));
+  rec.value = (t2 && t2.recorrencia) || '';
+  const cat = texto(t2 && t2.categoria, { placeholder: 'ex.: minutar, cobrar', list: 'dl-categorias', autocomplete: 'off' });
   const dlc = $('#dl-categorias');
   if (dlc) { dlc.innerHTML = ''; const vistas = new Map(); for (const x of db.tarefas) { const k = norm(x.categoria); if (k && !vistas.has(k)) vistas.set(k, x.categoria.trim()); } for (const v of Array.from(vistas.values()).sort((a, b) => a.localeCompare(b, 'pt-BR'))) dlc.append(el('option', { value: v })); }
-  const det = areaTexto(t2 && t2.detalhe, 6);
+  const det = areaTexto(t2 && t2.detalhe, 5);
   det.placeholder = 'Opcional. Passo a passo, construção do despacho, o que a Promotora pediu.';
   const procBox = el('div');
   const selProc = seletorProc(procBox, t2 && t2.procedimentoIds);
   const campos = [
     campo('Tarefa *', txt),
-    el('div', { class: 'grid2' }, campo('Prazo', dataL), campo('Categoria', cat)),
+    el('div', { class: 'grid2' }, campo('Dia', dataL, 'Em branco, fica em "Sem data".'), campo('Hora', horaL)),
+    el('div', { class: 'grid2' }, campo('Repetir', rec), campo('Categoria', cat)),
     campo('Detalhe', det),
     campo('Procedimento vinculado', procBox, 'Opcional. Vincula a tarefa a um processo do controle.')
   ];
   if (t2 && t2.expedienteRef && !(t2.procedimentoIds || []).length) campos.push(el('div', { class: 'muted', style: 'font-size:12.5px' }, 'Expediente citado na reunião: ' + t2.expedienteRef + ' (não está no Controle).'));
   const reu = t2 && t2.reuniaoId ? acharReuniao(t2.reuniaoId) : null;
   if (reu) campos.push(el('div', { class: 'muted', style: 'font-size:12.5px' }, 'Veio da reunião de ' + reu.data + (reu.titulo ? ' · ' + reu.titulo : '') + '.'));
-  abrirDialogo(t2 && !preNova ? 'Editar tarefa' : 'Nova tarefa', campos, () => {
+  const editando = !!t2 && !preNova;
+  abrirDialogo(editando ? 'Editar tarefa' : 'Nova tarefa', campos, () => {
     const tx = txt.value.trim();
     if (!tx) { alert('Informe a tarefa.'); return false; }
-    if (t2 && !preNova) {
-      t2.texto = tx;
-      t2.detalhe = det.value.trim();
-      t2.dataLimite = dataL.value ? paraBR(dataL.value) : '';
-      t2.categoria = cat.value.trim();
-      t2.procedimentoIds = selProc.getIds();
-    } else if (preNova && t2) {
-      t2.texto = tx;
-      t2.detalhe = det.value.trim();
-      t2.dataLimite = dataL.value ? paraBR(dataL.value) : '';
-      t2.categoria = cat.value.trim();
-      t2.procedimentoIds = selProc.getIds();
-      t2.ordem = proximaOrdem(db.tarefas);
-      db.tarefas.push(t2);
-    } else {
-      db.tarefas.push(normTarefa({ texto: tx, detalhe: det.value.trim(), dataLimite: dataL.value ? paraBR(dataL.value) : '', categoria: cat.value.trim(), procedimentoIds: selProc.getIds(), ordem: proximaOrdem(db.tarefas) }));
-    }
+    if (rec.value && !dataL.value) { alert('Para repetir, escolha o dia em que começa.'); return false; }
+    const alvo = t2 || normTarefa({});
+    alvo.texto = tx;
+    alvo.detalhe = det.value.trim();
+    alvo.dataLimite = dataL.value ? paraBR(dataL.value) : '';
+    alvo.hora = horaL.value || '';
+    alvo.recorrencia = rec.value;
+    alvo.categoria = cat.value.trim();
+    alvo.procedimentoIds = selProc.getIds();
+    if (!editando) { alvo.ordem = proximaOrdem(db.tarefas); db.tarefas.push(alvo); }
     touch();
   });
   setTimeout(() => txt.focus(), 50);
 }
 
-/* --- lembretes --- */
-function telaLembretes() {
-  const c = el('div');
-  c.append(barraRapida('lembrete'));
-  const todos = db.lembretes.slice().sort((a, b) => {
-    const da = paraData(a.data), dbb = paraData(b.data);
-    if (!da && !dbb) return 0; if (!da) return 1; if (!dbb) return -1;
-    return da - dbb;
-  });
-  if (!todos.length) {
-    c.append(el('div', { class: 'c-vazio' }, el('p', {}, 'Nenhum lembrete. Escreva acima, por exemplo "Conferir o Diário Oficial todo dia".')));
-    return c;
-  }
-  const grupos = { passados: [], hoje: [], proximos: [], futuros: [], semData: [], dispensados: [] };
-  for (const l of todos) {
-    if (!l.ativo) { grupos.dispensados.push(l); continue; }
-    const d = diasLembrete(l);
-    if (d === null) grupos.semData.push(l);
-    else if (d < 0) grupos.passados.push(l);
-    else if (d === 0) grupos.hoje.push(l);
-    else if (d <= 7) grupos.proximos.push(l);
-    else grupos.futuros.push(l);
-  }
-  const defs = [
-    ['lb:passados', 'Passados', grupos.passados, 'g-venc'],
-    ['lb:hoje', 'Hoje', grupos.hoje, 'g-sete'],
-    ['lb:proximos', 'Próximos 7 dias', grupos.proximos, ''],
-    ['lb:futuros', 'Futuros', grupos.futuros, ''],
-    ['lb:semData', 'Sem data', grupos.semData, ''],
-    ['lb:dispensados', 'Dispensados', grupos.dispensados, 'apagado']
-  ];
-  for (const g of defs) {
-    if (!g[2].length) continue;
-    /* dispensados começam fechados */
-    const fechado = g[0] === 'lb:dispensados' ? !dobradas.has('lb:dispensados:aberto') : dobradas.has(g[0]);
-    const cab = el('button', { type: 'button', class: 'c-grupo tk-grupo' + (g[3] ? ' ' + g[3] : ''), 'aria-expanded': String(!fechado) },
-      el('span', { class: 'seta-dobra' }, fechado ? '▸' : '▾'), g[1], el('span', { class: 'c-grupo-n' }, String(g[2].length)), el('span', { class: 'srule' }));
-    cab.addEventListener('click', () => {
-      const k = g[0] === 'lb:dispensados' ? 'lb:dispensados:aberto' : g[0];
-      if (dobradas.has(k)) dobradas.delete(k); else dobradas.add(k);
-      render();
-    });
-    c.append(el('div', { class: 'tk-grupo-l' }, cab));
-    if (!fechado) c.append(painelTk(g[2].map((l) => linhaLembrete(l))));
-  }
-  return c;
-}
 function formLembrete(l, pre) {
   const v0 = l || pre || null;
   const txt = areaTexto(v0 && v0.texto, 3);
@@ -6970,6 +6945,406 @@ function formLembrete(l, pre) {
     touch();
   });
   setTimeout(() => txt.focus(), 50);
+}
+
+/* ---------- calendário (v59) ----------
+   Entra no lugar da antiga aba de tarefas e lembretes. Cada dia mostra o que foi anotado (tarefas e lembretes com data) e, sozinhos, os
+   prazos que o Controle já conhece: vencimento no SIM, prazo interno e o último dia de cada expediente dentro do
+   padrão da Corregedoria. O que passa do dia sem ser marcado aparece em "Atrasados", no dia de hoje. O que não tem
+   data fica em "Sem data". A tarefa que repete pula para a próxima data quando é marcada. */
+const CAL = { ano: 0, mes: 0, dia: '', busca: '', prazos: true, semData: false, trab: false };
+function lerPrefCal() {
+  let pref = {};
+  try { pref = JSON.parse(lerLocal('ge:calendario') || '{}') || {}; } catch (e) { pref = {}; }
+  if (pref.prazos === false) CAL.prazos = false;
+}
+function guardarPrefCal() { guardarLocal('ge:calendario', JSON.stringify({ prazos: CAL.prazos })); }
+function isoDeData(d) { const p = (n) => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+function telaEstreita() { return typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 860px)').matches; }
+/* tarefas e lembretes vistos como itens de um dia */
+function itemDeTarefa(t2) { return { tipo: 'tarefa', x: t2, id: t2.id, iso: paraISO(t2.dataLimite), hora: t2.hora || '', feito: !!t2.concluida, rec: t2.recorrencia || '' }; }
+function itemDeLembrete(l) { return { tipo: 'lembrete', x: l, id: l.id, iso: paraISO(l.data), hora: l.hora || '', feito: !l.ativo, rec: l.recorrencia || '' }; }
+function itensCal() { return db.tarefas.map(itemDeTarefa).concat(db.lembretes.map(itemDeLembrete)); }
+/* no dia: o que falta fazer antes do que já foi feito; com hora antes de sem hora */
+function ordemItens(a, b) { return (a.feito ? 1 : 0) - (b.feito ? 1 : 0) || (a.hora || '99').localeCompare(b.hora || '99'); }
+function atrasadosCal() { const hj = hojeStr(); return itensCal().filter((i) => !i.feito && i.iso && i.iso < hj).sort((a, b) => a.iso.localeCompare(b.iso) || ordemItens(a, b)); }
+function deHojeCal() { const hj = hojeStr(); return itensCal().filter((i) => !i.feito && i.iso === hj).sort(ordemItens); }
+function semDataCal() { return itensCal().filter((i) => !i.feito && !i.iso); }
+function contagemCal() { const a = atrasadosCal().length, h = deHojeCal().length; return { atrasados: a, hoje: h, total: a + h }; }
+function linhaItem(i, opcoes) { return i.tipo === 'tarefa' ? linhaTarefa(i.x, opcoes) : linhaLembrete(i.x, opcoes); }
+/* a busca olha o texto, o detalhe, a categoria, o procedimento, o dia e a reunião de onde a anotação veio */
+function textoBuscaItem(i) {
+  const x = i.x;
+  const reu = x.reuniaoId ? acharReuniao(x.reuniaoId) : null;
+  return norm([x.texto, x.detalhe, x.categoria, x.expedienteRef, (x.procedimentoIds || []).map((id) => { const p = acharProc(id); return p ? procLabel(id) + ' ' + (p.titulo || '') : ''; }).join(' '),
+    paraBR(i.iso) || '', reu ? 'reuniao ' + reu.data + ' ' + (reu.titulo || '') : ''].join(' '));
+}
+/* datas (ISO) em que o item que repete volta a aparecer depois da data atual dele, até isoFim.
+   Quem repete todo dia, ou a cada poucos dias, só aparece na vez atual: o mês não se enche de repetições */
+function repeticoes(i, isoFim) {
+  const passo = passoRecorrencia(i.rec), base = paraData(i.iso);
+  if (!passo || !base || (passo.d && passo.d < 7)) return [];
+  const out = [];
+  let d;
+  for (let k = 1; k <= 370; k++) {
+    d = ocorrencia(base, passo, k);
+    const iso = isoDeData(d);
+    if (iso > isoFim) break;
+    out.push(iso);
+  }
+  return out;
+}
+/* "01542.003.638/2025" vira "3.638/25", como se fala; outros formatos ficam como estão */
+function numeroCurto(n) {
+  const m = String(n || '').match(/^\s*\d{5}\.(\d{3})\.(\d{3})\/(\d{4})/);
+  if (!m) return String(n || '').trim();
+  const seq = String(+(m[1] + m[2]));
+  return (seq.length > 3 ? seq.slice(0, -3) + '.' + seq.slice(-3) : seq) + '/' + m[3].slice(2);
+}
+/* rótulo curto para a célula: sigla da classe e número abreviado. Processo judicial sem sigla própria fica "PJ" */
+function rotuloProcMini(p) {
+  const c = String(p.classe || '');
+  let s = siglaClasse(c);
+  if (!s || s === 'Ação judicial') s = /^Procedimento Administrativo/i.test(c) ? 'PA' : /^Documento Protocolado/i.test(c) ? 'DP' : tipoProc(p) === 'judi' ? 'PJ' : '';
+  return (s ? s + ' ' : '') + (numeroCurto(p.numero) || '(s/ nº)');
+}
+function motivoLimite(p, x) {
+  const k = classeCorreg(p);
+  if (k === 'IC' && x.tipo === 'impulso') return 'IC completa 90 dias sem impulso';
+  if (k === 'IC') return x.peloPrazo ? 'IC com mais de 1 ano: o prazo vence' : 'IC completa 1 ano, com o prazo vencido';
+  return k + ' completa ' + PADROES_CORREG[k] + ' dias';
+}
+/* os prazos que o Controle já conhece, por dia: Map ISO -> [{ p, motivos, limite }] */
+function prazosDoControle(isoIni, isoFim) {
+  const m = new Map();
+  const por = (iso, p, motivo, limite) => {
+    if (!iso || iso < isoIni || iso > isoFim) return;
+    if (!m.has(iso)) m.set(iso, []);
+    const l = m.get(iso);
+    let e = l.find((x) => x.p === p);
+    if (!e) { e = { p: p, motivos: [], limite: false }; l.push(e); }
+    if (e.motivos.indexOf(motivo) === -1) e.motivos.push(motivo);
+    if (limite) e.limite = true;
+  };
+  const hj = hojeStr();
+  for (const p of db.procedimentos) {
+    if (p.arquivado) continue;
+    const isoPrazo = paraISO(p.prazo);
+    por(isoPrazo, p, isoPrazo && isoPrazo < hj ? 'venceu o prazo no SIM' : 'vence o prazo no SIM', false);
+    por(paraISO(p.prazoInterno), p, 'prazo interno', false);
+    for (const x of limitesCorregTodos(p)) if (x.falta >= 0) por(isoDeData(x.data), p, 'último dia no padrão da Corregedoria (' + motivoLimite(p, x) + ')', true);
+  }
+  for (const l of m.values()) l.sort((a, b) => (a.p.numero || '').localeCompare(b.p.numero || ''));
+  return m;
+}
+/* tudo o que aparece em cada dia do intervalo: Map ISO -> { itens, reps, prazos } */
+function mapaDoCalendario(isoIni, isoFim) {
+  const m = new Map();
+  const dia = (iso) => {
+    if (!iso || iso < isoIni || iso > isoFim) return null;
+    if (!m.has(iso)) m.set(iso, { itens: [], reps: [], prazos: [] });
+    return m.get(iso);
+  };
+  for (const i of itensCal()) {
+    /* sem data e já concluída: aparece no dia em que foi concluída */
+    const iso = i.iso || (i.feito && i.tipo === 'tarefa' ? diaLocal(i.x.concluidaEm) : '');
+    const c = dia(iso);
+    if (c) c.itens.push(i);
+    if (!i.feito && i.rec && i.iso) for (const r of repeticoes(i, isoFim)) { const c2 = dia(r); if (c2) c2.reps.push(i); }
+  }
+  if (CAL.prazos) for (const par of prazosDoControle(isoIni, isoFim)) { const c = dia(par[0]); if (c) c.prazos = par[1]; }
+  for (const c of m.values()) { c.itens.sort(ordemItens); c.reps.sort(ordemItens); }
+  return m;
+}
+function arrastavel(node, tipo, id) {
+  node.setAttribute('draggable', 'true');
+  node.addEventListener('dragstart', (e) => {
+    if (!e.dataTransfer) return;
+    e.dataTransfer.setData('text/plain', 'ge-item|' + tipo + '|' + id);
+    e.dataTransfer.effectAllowed = 'move';
+    node.classList.add('arrastando');
+  });
+  node.addEventListener('dragend', () => node.classList.remove('arrastando'));
+}
+function moverItemCal(tipo, id, iso) {
+  const x = (tipo === 'tarefa' ? db.tarefas : db.lembretes).find((y) => y.id === id);
+  const br = paraBR(iso);
+  if (!x || !br) return;
+  const campoData = tipo === 'tarefa' ? 'dataLimite' : 'data';
+  if (paraISO(x[campoData]) === iso) return;
+  const foto = fotoBase();
+  x[campoData] = br;
+  touch();
+  render();
+  oferecerDesfazer('Passado para ' + rotuloDiaCurto(br) + '.', foto);
+}
+/* naGrade: o clique (ou a seta do teclado) caiu num dia que já está à vista. Se ele é do mês vizinho, a grade não troca de mês */
+function selecionarDia(iso, focarEntrada, naGrade) {
+  const d = paraData(iso);
+  if (!d) return;
+  const aVista = !!naGrade && !!document.querySelector('#main .cal-dia[data-dia="' + iso + '"]');
+  CAL.dia = iso; CAL.busca = '';
+  if (!aVista) { CAL.ano = d.getFullYear(); CAL.mes = d.getMonth(); }
+  render();
+  if (focarEntrada && !telaEstreita()) { const q = document.getElementById('tq-inp'); if (q) q.focus(); }
+  /* tela estreita: a lista do dia fica abaixo da grade; depois do toque, rola o bastante para ela aparecer */
+  if (naGrade && telaEstreita()) {
+    const lado = document.querySelector('#main .cal-lado');
+    if (lado) {
+      const alvo = lado.getBoundingClientRect().top + window.scrollY - (window.innerHeight - 280);
+      if (alvo > window.scrollY) window.scrollTo({ top: alvo, behavior: 'smooth' });
+    }
+  }
+}
+function irParaDia(iso, focarCelula, naGrade) {
+  if (S.aba !== 'calendario') { fecharGaveta(); S.aba = 'calendario'; }
+  selecionarDia(paraData(iso) ? iso : hojeStr(), false, naGrade);
+  if (focarCelula) { const c = document.querySelector('#main .cal-dia.sel'); if (c) c.focus(); }
+}
+function mudarMes(delta) {
+  const d = new Date(CAL.ano, CAL.mes + delta, 1), h = hojeData();
+  selecionarDia(isoDeData(d.getFullYear() === h.getFullYear() && d.getMonth() === h.getMonth() ? h : d), false);
+}
+function horaCurta(h) { return String(h || '').replace(/^0/, '').replace(/:00$/, 'h').replace(':', 'h'); }
+function celulaDia(d, mapa, nAtrasados) {
+  const iso = isoDeData(d), hj = hojeStr();
+  const info = mapa.get(iso) || { itens: [], reps: [], prazos: [] };
+  const fds = d.getDay() === 0 || d.getDay() === 6;
+  const cel = el('div', { class: 'cal-dia' + (d.getMonth() !== CAL.mes ? ' fora' : '') + (iso === hj ? ' hoje' : '') + (iso === CAL.dia ? ' sel' : '') + (fds ? ' fds' : ''),
+    role: 'gridcell', tabindex: iso === CAL.dia ? '0' : '-1', 'data-dia': iso, 'aria-selected': String(iso === CAL.dia) });
+  cel.append(el('span', { class: 'cal-n' }, String(d.getDate())));
+  const pontos = el('div', { class: 'cal-pontos', 'aria-hidden': 'true' });
+  const resumo = [];
+  if (iso === hj && nAtrasados) {
+    cel.append(el('div', { class: 'cal-atr' }, nAtrasados + (nAtrasados === 1 ? ' atrasado' : ' atrasados')));
+    pontos.append(el('span', { class: 'cal-ponto tarde' }));
+    resumo.push(nAtrasados + (nAtrasados === 1 ? ' atrasado' : ' atrasados'));
+  }
+  const todos = info.itens.map((i) => ({ i: i, rep: false })).concat(info.reps.map((i) => ({ i: i, rep: true })));
+  if (todos.length && todos.length <= 2) cel.classList.add('folga');
+  const MAX = 3;
+  const visiveis = todos.length > MAX ? todos.slice(0, MAX - 1) : todos;
+  for (const o of visiveis) {
+    const i = o.i;
+    const tarde = !o.rep && !i.feito && iso < hj;
+    const it = el('div', { class: 'cal-it' + (o.rep ? ' rep' : i.feito ? ' feito' : tarde ? ' tarde' : ''), title: (i.hora ? i.hora + ' · ' : '') + (i.x.texto || '') + (o.rep ? ' (repetição)' : '') },
+      i.hora ? el('span', { class: 'cal-hr' }, horaCurta(i.hora)) : null, i.x.texto || '(sem texto)');
+    if (!o.rep && !i.feito) arrastavel(it, i.tipo, i.id);
+    cel.append(it);
+  }
+  if (todos.length > MAX) cel.append(el('div', { class: 'cal-mais' }, '+' + (todos.length - (MAX - 1)) + ' mais'));
+  for (const o of todos.slice(0, 4)) pontos.append(el('span', { class: 'cal-ponto' + (o.rep ? ' rep' : o.i.feito ? ' feito' : iso < hj ? ' tarde' : '') }));
+  if (todos.length) resumo.push(todos.length + (todos.length === 1 ? ' anotação' : ' anotações'));
+  if (info.prazos.length) {
+    const lim = info.prazos.some((e) => e.limite);
+    cel.append(el('div', { class: 'cal-pz' + (lim ? ' limite' : ''), title: info.prazos.map((e) => rotuloProcCurto(e.p) + ': ' + e.motivos.join('; ')).join('\n') },
+      (lim ? '⚐ ' : '⚑ ') + (info.prazos.length === 1 ? rotuloProcMini(info.prazos[0].p) : info.prazos.length + ' prazos')));
+    pontos.append(el('span', { class: 'cal-ponto pz' }));
+    resumo.push(info.prazos.length + (info.prazos.length === 1 ? ' prazo do Controle' : ' prazos do Controle'));
+  }
+  cel.append(pontos);
+  cel.setAttribute('aria-label', d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }) + (resumo.length ? ': ' + resumo.join(', ') : ''));
+  cel.addEventListener('click', () => selecionarDia(iso, true, true));
+  cel.addEventListener('keydown', (e) => {
+    if (e.target !== cel) return;
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); selecionarDia(iso, true, true); return; }
+    const passo = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    if (passo) { e.preventDefault(); irParaDia(isoDeData(somarDias(d, passo)), true, true); }
+  });
+  cel.addEventListener('dragover', (e) => { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = 'move'; cel.classList.add('alvo'); });
+  cel.addEventListener('dragleave', () => cel.classList.remove('alvo'));
+  cel.addEventListener('drop', (e) => {
+    e.preventDefault();
+    cel.classList.remove('alvo');
+    const m = /^ge-item\|(tarefa|lembrete)\|(.+)$/.exec(e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
+    if (m) moverItemCal(m[1], m[2], iso);
+  });
+  return cel;
+}
+/* repetição futura de um item: só mostra; a que se marca é a da data atual dele */
+function linhaRepeticao(i) {
+  const row = el('div', { class: 'tk-row rep', role: 'listitem', title: 'Repetição. Marque a de ' + rotuloData(paraBR(i.iso)) + ' e ela pula para a data seguinte.' },
+    el('span', { class: 'ck fantasma', 'aria-hidden': 'true' }),
+    el('div', { class: 'tk-main' },
+      el('div', { class: 'tk-l1' }, i.hora ? el('span', { class: 'tk-hora' }, i.hora) : null, el('span', { class: 'tk-tx' }, i.x.texto || '(sem texto)')),
+      el('div', { class: 'tk-l2' }, el('span', { class: 'tk-rec' }, '↻ ' + rotuloRecorrencia(i.rec).toLowerCase()))));
+  row.addEventListener('click', () => (i.tipo === 'tarefa' ? formTarefa(i.x) : formLembrete(i.x)));
+  return row;
+}
+function linhaPrazoCal(e) {
+  const p = e.p, feito = estaFeito(p);
+  const row = el('div', { class: 'tk-row cal-pz-l', role: 'listitem', tabindex: '0', title: 'Abrir no Controle' },
+    el('span', { class: 'cal-pz-ic' + (e.limite ? ' limite' : ''), 'aria-hidden': 'true' }, e.limite ? '⚐' : '⚑'),
+    el('div', { class: 'tk-main' },
+      el('div', { class: 'tk-l1' }, el('span', { class: 'mono cal-pz-num' }, rotuloProcCurto(p)), feito ? el('span', { class: 'cal-pz-ok', title: tituloFeito(p) }, '✓ feito') : null),
+      el('div', { class: 'tk-l2' }, el('span', {}, capitalizar(e.motivos.join('; ')))),
+      el('div', { class: 'cal-pz-tit' }, recorte(tituloVisivel(p), 90))));
+  row.addEventListener('click', () => abrirProc(p.id));
+  row.addEventListener('keydown', (ev) => { if (ev.target === row && ev.key === 'Enter') { ev.preventDefault(); abrirProc(p.id); } });
+  return row;
+}
+function painelDoDia(mapa, atr) {
+  const box = el('aside', { class: 'cal-lado' });
+  const termo = norm(CAL.busca);
+  if (termo) {
+    const achados = itensCal().filter((i) => textoBuscaItem(i).indexOf(termo) !== -1)
+      .sort((a, b) => (a.feito ? 1 : 0) - (b.feito ? 1 : 0) || (a.iso || '9999').localeCompare(b.iso || '9999'));
+    box.append(el('div', { class: 'cal-lado-cab' }, el('h3', { class: 'serif' }, 'Busca'), el('span', { class: 'muted cal-rel' }, achados.length + (achados.length === 1 ? ' anotação' : ' anotações'))));
+    if (!achados.length) box.append(el('div', { class: 'cal-vazio' }, 'Nada com "' + CAL.busca + '".'));
+    else box.append(painelTk(achados.slice(0, 60).map((i) => linhaItem(i, { termo: termo }))));
+    if (achados.length > 60) box.append(el('div', { class: 'cal-vazio' }, 'Aqui estão as 60 primeiras. Escreva mais para afinar a busca.'));
+    return box;
+  }
+  const iso = CAL.dia, hj = hojeStr(), d = paraData(iso), br = paraBR(iso);
+  const n = diasAte(br);
+  const rel = n === 1 ? 'amanhã' : n === -1 ? 'ontem' : n > 0 ? 'em ' + n + ' dias' : 'há ' + Math.abs(n) + ' dias';
+  box.append(el('div', { class: 'cal-lado-cab' },
+    el('h3', { class: 'serif' }, capitalizar(d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }))),
+    n === 0 ? el('span', { class: 'cal-tag-hoje' }, 'hoje') : el('span', { class: 'muted cal-rel' }, rel)));
+  box.append(barraRapida({ dia: br }));
+  const info = mapa.get(iso) || { itens: [], reps: [], prazos: [] };
+  const sub = (txt, qtd, cls) => el('div', { class: 'cal-sub' + (cls ? ' ' + cls : '') }, txt, el('span', { class: 'sn' }, String(qtd)), el('span', { class: 'srule' }));
+  const comAtrasados = iso === hj && atr.length > 0;
+  let algo = false;
+  if (comAtrasados) {
+    algo = true;
+    box.append(sub('Atrasados', atr.length, 'late'), painelTk(atr.map((i) => linhaItem(i, {}))));
+  }
+  if (info.itens.length || info.reps.length) {
+    algo = true;
+    if (comAtrasados) box.append(sub('De hoje', info.itens.length + info.reps.length));
+    const p = painelTk(info.itens.map((i) => linhaItem(i, { noDia: true })));
+    for (const i of info.reps) p.append(linhaRepeticao(i));
+    box.append(p);
+  }
+  if (info.prazos.length) {
+    algo = true;
+    box.append(sub('Prazos do Controle', info.prazos.length));
+    box.append(painelTk(info.prazos.map(linhaPrazoCal)));
+  }
+  const trab = iso < hj ? db.procedimentos.filter((p) => (p.registro || []).some((r) => r.data === iso)) : [];
+  if (trab.length) {
+    algo = true;
+    box.append(el('button', { type: 'button', class: 'cal-sub cal-sub-bt', 'aria-expanded': String(CAL.trab), onclick: () => { CAL.trab = !CAL.trab; render(); } },
+      el('span', { class: 'seta-dobra' }, CAL.trab ? '▾' : '▸'), 'Trabalhados neste dia', el('span', { class: 'sn' }, String(trab.length)), el('span', { class: 'srule' })));
+    if (CAL.trab) {
+      const p = el('div', { class: 'tk-painel', role: 'list' });
+      for (const pr of trab) {
+        const row = el('div', { class: 'tk-row cal-pz-l', role: 'listitem', tabindex: '0', title: 'Abrir no Controle' },
+          el('span', { class: 'cal-pz-ic', 'aria-hidden': 'true' }, '✓'),
+          el('div', { class: 'tk-main' }, el('div', { class: 'tk-l1' }, el('span', { class: 'mono cal-pz-num' }, rotuloProcCurto(pr))), el('div', { class: 'cal-pz-tit' }, recorte(tituloVisivel(pr), 90))));
+        row.addEventListener('click', () => abrirProc(pr.id));
+        row.addEventListener('keydown', (ev) => { if (ev.target === row && ev.key === 'Enter') { ev.preventDefault(); abrirProc(pr.id); } });
+        p.append(row);
+      }
+      box.append(p);
+    }
+  }
+  const vencidos = iso === hj && CAL.prazos ? db.procedimentos.filter((p) => !p.arquivado && bandaPrazo(p) === 'venc').length : 0;
+  if (vencidos) {
+    box.append(el('div', { class: 'cal-vazio cal-venc' }, el('button', { type: 'button', class: 'c-link', title: 'Abrir o Controle só com os vencidos',
+      onclick: () => { S.aba = 'controle'; filtrosProc.prazo = 'venc'; render(); } }, vencidos === 1 ? '1 procedimento com o prazo vencido' : vencidos + ' procedimentos com o prazo vencido'), ' no Controle.'));
+  }
+  if (!algo) {
+    box.append(el('div', { class: 'cal-vazio' }, el('p', {}, 'Nada neste dia. Escreva acima e tecle Enter.'),
+      el('p', {}, 'O app entende o número do procedimento, a hora ("14h"), a repetição ("toda segunda", "todo dia útil") e a categoria ("#cobrar").')));
+  }
+  return box;
+}
+function telaCalendario() {
+  const hj = hojeStr();
+  if (!paraData(CAL.dia)) { const h = hojeData(); CAL.dia = hj; CAL.ano = h.getFullYear(); CAL.mes = h.getMonth(); }
+  const c = el('div', { class: 'cal' });
+  const primeiro = new Date(CAL.ano, CAL.mes, 1), ultimo = new Date(CAL.ano, CAL.mes + 1, 0);
+  const ini = somarDias(primeiro, -((primeiro.getDay() + 6) % 7)), fim = somarDias(ultimo, (7 - ultimo.getDay()) % 7);
+  const mapa = mapaDoCalendario(isoDeData(ini), isoDeData(fim));
+  const atr = atrasadosCal();
+  const titulo = capitalizar(primeiro.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }));
+  /* barra de cima */
+  const seta = (txt, rot, delta) => el('button', { type: 'button', class: 'cal-seta', title: rot, 'aria-label': rot, onclick: () => mudarMes(delta) }, txt);
+  const busca = el('input', { type: 'search', class: 'c-busca', id: 'busca-cal', placeholder: 'Buscar no que foi anotado…', value: CAL.busca, autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Buscar no calendário', title: 'Atalho: tecla /' });
+  const lupa = el('span', { class: 'c-lupa', 'aria-hidden': 'true' });
+  lupa.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  const chave = el('button', { type: 'button', class: 'cal-chave' + (CAL.prazos ? ' on' : ''), 'aria-pressed': String(CAL.prazos),
+    title: 'Mostrar em cada dia os prazos que o Controle já conhece: vencimento no SIM, prazo interno e o último dia dentro do padrão da Corregedoria',
+    onclick: () => { CAL.prazos = !CAL.prazos; guardarPrefCal(); render(); } }, 'Prazos do Controle');
+  c.append(el('div', { class: 'cal-top' },
+    el('div', { class: 'cal-nav' }, seta('‹', 'Mês anterior', -1), seta('›', 'Próximo mês', 1), el('h2', { class: 'serif cal-titulo' }, titulo),
+      el('button', { type: 'button', class: 'btn ghost sm', title: 'Voltar para o dia de hoje', onclick: () => irParaDia(hj) }, 'Hoje')),
+    el('div', { class: 'cal-ferr' },
+      atr.length ? el('button', { type: 'button', class: 'cal-atr-chip', title: 'Ver os atrasados, no dia de hoje', onclick: () => irParaDia(hj) }, atr.length + (atr.length === 1 ? ' atrasado' : ' atrasados')) : null,
+      el('div', { class: 'c-busca-wrap' }, lupa, busca), chave)));
+  /* grade do mês, de segunda a domingo */
+  const grade = el('div', { class: 'cal-grade', role: 'grid', 'aria-label': titulo });
+  const dows = el('div', { class: 'cal-dows', role: 'row' });
+  for (const nome of ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom']) dows.append(el('div', { class: 'cal-dow', role: 'columnheader' }, nome));
+  grade.append(dows);
+  for (let d = ini; d <= fim;) {
+    const sem = el('div', { class: 'cal-semana', role: 'row' });
+    for (let k = 0; k < 7; k++) { sem.append(celulaDia(d, mapa, atr.length)); d = somarDias(d, 1); }
+    grade.append(sem);
+  }
+  let lado = painelDoDia(mapa, atr);
+  c.append(el('div', { class: 'cal-corpo' }, grade, lado));
+  busca.addEventListener('input', () => { CAL.busca = busca.value; const novo = painelDoDia(mapa, atr); lado.replaceWith(novo); lado = novo; });
+  /* o que não tem dia */
+  const sem = semDataCal();
+  c.append(el('div', { class: 'tk-grupo-l cal-semdata' },
+    el('button', { type: 'button', class: 'c-grupo tk-grupo', 'aria-expanded': String(CAL.semData), onclick: () => { CAL.semData = !CAL.semData; render(); } },
+      el('span', { class: 'seta-dobra' }, CAL.semData ? '▾' : '▸'), 'Sem data', el('span', { class: 'c-grupo-n' }, String(sem.length)), el('span', { class: 'srule' }))));
+  if (CAL.semData) {
+    c.append(barraRapida({ dia: '', id: 'tq-sem' }));
+    if (sem.length) {
+      c.append(el('div', { class: 'cal-vazio' }, 'Para pôr no calendário, arraste a linha para um dia ou use o relógio dela.'));
+      c.append(painelTk(sem.map((i) => linhaItem(i, {}))));
+    } else c.append(el('div', { class: 'cal-vazio' }, 'Nada sem data.'));
+  }
+  const po = painelOrientacoes();
+  if (po) c.append(po);
+  return c;
+}
+/* uma vez por dia, ao abrir a base: o que o calendário tem para hoje */
+let avisoDiaEm = 0;
+function avisoDoDia() {
+  const hj = hojeStr();
+  if (!db || lerLocal('ge:avisoDia') === hj) return;
+  guardarLocal('ge:avisoDia', hj);
+  const cc = contagemCal();
+  const pz = CAL.prazos ? (prazosDoControle(hj, hj).get(hj) || []).length : 0;
+  if (!cc.total && !pz) return;
+  const partes = [];
+  if (cc.hoje) partes.push(cc.hoje + ' para hoje');
+  if (cc.atrasados) partes.push(cc.atrasados + (cc.atrasados === 1 ? ' atrasado' : ' atrasados'));
+  if (pz) partes.push(pz + (pz === 1 ? ' prazo do Controle' : ' prazos do Controle'));
+  avisoDiaEm = Date.now();
+  recado('Calendário: ' + partes.join(' · ') + '.', { rotulo: 'Ver', fn: () => irParaDia(hj) });
+}
+/* a confirmação de que a base abriu cede a vez ao aviso do dia, quando ele acabou de aparecer */
+function recadoAbertura(txt) { if (Date.now() - avisoDiaEm > 3000) recado(txt); }
+/* da gaveta do procedimento: um lembrete no calendário, já vinculado */
+function menuLembrar(anchor, p) {
+  const h = hojeData();
+  const padrao = tipoProc(p) === 'judi' ? 'Prazo do eproc' : 'Conferir retorno';
+  const inp = el('input', { type: 'text', class: 'pop-texto', placeholder: 'O que lembrar? Em branco: ' + padrao.toLowerCase(), 'aria-label': 'O que lembrar', autocomplete: 'off' });
+  const criar = (dataBR) => {
+    const r = inp.value.trim() ? entenderLinha(inp.value, 'agenda', new Set(['proc', 'data', 'rec']), '', null) : null;
+    fecharPopover();
+    aplicarGaveta();
+    const foto = fotoBase();
+    db.tarefas.push(normTarefa({ texto: (r && r.texto) || padrao, dataLimite: dataBR, hora: r ? r.hora : '', categoria: r ? r.categoria : '', procedimentoIds: [p.id], ordem: proximaOrdem(db.tarefas) }));
+    touch();
+    render();
+    abrirProc(p.id);
+    oferecerDesfazer('Anotado para ' + rotuloDiaCurto(dataBR) + ', vinculado a ' + rotuloProcCurto(p) + '.', foto);
+  };
+  const itens = [['Amanhã', 1], ['Em 7 dias', 7], ['Em 15 dias', 15], ['Em 30 dias', 30]].map((par) => {
+    const br = dataEmBR(primeiroUtil(somarDias(h, par[1])));
+    return el('button', { type: 'button', class: 'pop-item', role: 'menuitem', onclick: () => criar(br) }, el('span', {}, par[0]), el('span', { class: 'pop-sub' }, rotuloDiaCurto(br)));
+  });
+  const inpData = el('input', { type: 'date', class: 'pop-data', 'aria-label': 'Escolher data' });
+  inpData.addEventListener('change', () => { if (inpData.value) criar(paraBR(inpData.value)); });
+  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); itens[0].focus(); } });
+  abrirPopover(anchor, [inp].concat(itens, [el('label', { class: 'pop-linha' }, el('span', {}, 'Outra data'), inpData)]), { menu: true, classe: 'pop-menu pop-lembrar', direita: true });
 }
 
 /* ---------- absorver bases antigas ---------- */
@@ -7069,7 +7444,8 @@ function montarBotaoSalvar() {
 /* ---------- início ---------- */
 lerPrefControle();
 lerPrefIndice();
-lerPrefTarefas();
+lerPrefCal();
+dobradas.add('tk:orient');
 ligarGaveta();
 render();
 window.addEventListener('resize', () => fecharPopover());
